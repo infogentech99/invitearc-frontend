@@ -526,6 +526,22 @@ export default function EditTemplatePage() {
     }));
   };
 
+  const toggleFieldVisibility = (field) => {
+    setEditorData((prev) => {
+      const hiddenFields = Array.isArray(prev.hiddenFields)
+        ? prev.hiddenFields
+        : [];
+      const isHidden = hiddenFields.includes(field);
+
+      return {
+        ...prev,
+        hiddenFields: isHidden
+          ? hiddenFields.filter((hiddenField) => hiddenField !== field)
+          : [...hiddenFields, field],
+      };
+    });
+  };
+
   const validatePreviewImageFile = async (file) => {
     if (!file) {
       return "No file selected.";
@@ -1246,6 +1262,7 @@ export default function EditTemplatePage() {
                       coupleMessageFields={coupleMessageFields}
                       editorData={editorData}
                       updateCoupleMessageField={updateCoupleMessageField}
+                      toggleFieldVisibility={toggleFieldVisibility}
                       handleCoupleImageUpload={handleCoupleImageUpload}
                       handleCoupleMessageImageUpload={
                         handleCoupleMessageImageUpload

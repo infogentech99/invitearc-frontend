@@ -2,13 +2,19 @@ export default function CoupleMessageEditor({
   coupleMessageFields = [],
   editorData = {},
   updateCoupleMessageField,
+  toggleFieldVisibility,
   handleCoupleImageUpload,
   handleCoupleMessageImageUpload,
   // handleReplaceCoupleMessageImage,
   removeCoupleMessageImage,
 }) {
+  const hiddenFields = Array.isArray(editorData.hiddenFields)
+    ? editorData.hiddenFields
+    : [];
+
   const renderField = (field) => {
     const name = field.name || field.key || field;
+    const isHidden = hiddenFields.includes(name);
     const label =
       field.label ||
       name
@@ -24,10 +30,22 @@ export default function CoupleMessageEditor({
         : editorData?.[name] || editorData?.[imageKey];
 
       return (
-        <div key={name} className="space-y-3">
-          <label className="block text-sm font-semibold text-slate-800">
-            {label}
-          </label>
+        <div
+          key={name}
+          className={`group space-y-3 transition-opacity ${isHidden ? "opacity-50" : ""}`}
+        >
+          <div className="flex items-center gap-3">
+            <label className="block text-sm font-semibold text-slate-800">
+              {label}
+            </label>
+            <button
+              type="button"
+              onClick={() => toggleFieldVisibility(name)}
+              className="text-xs text-slate-500 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+            >
+              {isHidden ? "Show" : "Remove"}
+            </button>
+          </div>
 
           <div className="flex items-center gap-4">
             <div className="w-32 h-24 rounded-lg border border-slate-200 overflow-hidden bg-slate-100 flex items-center justify-center">
@@ -69,10 +87,22 @@ export default function CoupleMessageEditor({
 
     if (name === "coupleMessageCarouselImages") {
       return (
-        <div key={name} className="space-y-2">
-          <label className="block text-sm font-semibold text-slate-800 font-georgia">
-            {label}
-          </label>
+        <div
+          key={name}
+          className={`group space-y-2 transition-opacity ${isHidden ? "opacity-50" : ""}`}
+        >
+          <div className="flex items-center gap-3">
+            <label className="block text-sm font-semibold text-slate-800 font-georgia">
+              {label}
+            </label>
+            <button
+              type="button"
+              onClick={() => toggleFieldVisibility(name)}
+              className="text-xs text-slate-500 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+            >
+              {isHidden ? "Show" : "Remove"}
+            </button>
+          </div>
           <input
             type="file"
             accept="image/*"
@@ -130,10 +160,22 @@ export default function CoupleMessageEditor({
     }
 
     return (
-      <div key={name} className="space-y-2">
-        <label className="block text-sm font-semibold text-slate-800 font-georgia">
-          {label}
-        </label>
+      <div
+        key={name}
+        className={`group space-y-2 transition-opacity ${isHidden ? "opacity-50" : ""}`}
+      >
+        <div className="flex items-center gap-3">
+          <label className="block text-sm font-semibold text-slate-800 font-georgia">
+            {label}
+          </label>
+          <button
+            type="button"
+            onClick={() => toggleFieldVisibility(name)}
+            className="text-xs text-slate-500 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+          >
+            {isHidden ? "Show" : "Remove"}
+          </button>
+        </div>
         {type === "textarea" ? (
           <textarea
             rows={3}

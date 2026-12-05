@@ -518,8 +518,7 @@ export default function Home({
 
       <CoupleMessage data={data} />
 
-      <div 
-        // className="hidden md:block bg-cover bg-center bg-no-repeat"
+      {/* <div 
         className="hidden md:block w-screen min-w-full max-w-none bg-[length:100%_100%] bg-no-repeat bg-top"
         style={{ backgroundImage: `url(${assets.moon})` }}
       >
@@ -545,7 +544,31 @@ export default function Home({
         <div className="absolute top-[25svh] left-0 right-0 flex justify-center">
           <img src={data?.Logo || assets.couple_logo} alt="logo" width={250} height={300} className=" w-32 h-26 top-4" />
         </div>
+      </div> */}
+
+
+
+  <div className="w-full relative">
+        <picture className="block w-full">
+          <source
+            media="(min-width: 768px)"
+            srcSet={assets.moon}
+          />
+
+          <img
+            src={assets.moon_mobile2}
+            alt=""
+            className="block w-full h-auto"
+          />
+        </picture>
+  <div className="absolute top-[25svh] md:top-[19svh] lg:top-[45svh] left-0 right-0 flex justify-center">
+          <img src={data?.Logo || assets.couple_logo} alt="logo" width={250} height={300} className="w-32 h-26 lg:w-40 lg:h-30" />
+        </div>
+       
       </div>
+
+
+
 
       <MarriageCountdown data={data} />
 
