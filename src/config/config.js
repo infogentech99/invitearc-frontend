@@ -18,6 +18,8 @@ const config = {
         logout: "/api/admin/logout",
         me: "/api/admin/me",
         stats: "/api/admin/dashboard/stats",
+        loginAsDashboardUser: (userId) =>
+          `/api/admin/dashboard/users/${userId}/login`,
       },
       templates: {
         all: "/api/template/all",

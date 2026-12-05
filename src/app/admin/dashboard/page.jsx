@@ -6,8 +6,9 @@ import axios from "axios";
 import config from "../../../config/config";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { BsCart4 } from "react-icons/bs";
-import { FaUser } from "react-icons/fa6";
+import { FaUser, FaUsers } from "react-icons/fa6";
 import { MdCurrencyRupee } from "react-icons/md";
+import { FiChevronDown, FiSearch } from "react-icons/fi";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -18,6 +19,9 @@ export default function AdminDashboardPage() {
   const [selectedNav, setSelectedNav] = useState("Dashboard");
   const [selectedUser, setSelectedUser] = useState(null);
   const [visiblePaymentCount, setVisiblePaymentCount] = useState(6);
+  const [loggingInUserId, setLoggingInUserId] = useState(null);
+  const [openUserOrdersId, setOpenUserOrdersId] = useState(null);
+  const [teamMemberSearch, setTeamMemberSearch] = useState("");
 
   useEffect(() => {
     const savedAdmin = localStorage.getItem("adminUser");
@@ -91,12 +95,98 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const openUserDashboard = async (user) => {
+    const dashboardWindow = window.open("", "_blank");
+    setLoggingInUserId(user.id);
+    setError("");
+
+    try {
+      const token = localStorage.getItem("adminAccessToken");
+      const response = await axios.post(
+        `${config.api.baseUrl}${config.api.endpoints.admin.loginAsDashboardUser(user.id)}`,
+        {},
+        {
+          headers: { Authorization: `Bearer ${token}` },
+          withCredentials: true,
+        },
+      );
+
+      if (!response.data?.success) {
+        throw new Error(response.data?.message || "Unable to open user dashboard");
+      }
+
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      localStorage.setItem("accessToken", response.data.accessToken);
+
+      if (dashboardWindow) {
+        dashboardWindow.location.href = "/dashboard";
+      } else {
+        router.push("/dashboard");
+      }
+    } catch (loginError) {
+      dashboardWindow?.close();
+      setError(
+        loginError.response?.data?.message ||
+          loginError.message ||
+          "Unable to open user dashboard",
+      );
+    } finally {
+      setLoggingInUserId(null);
+    }
+  };
+
   const paymentRecords = useMemo(() => {
     return stats?.payments || stats?.recentOrders || [];
   }, [stats]);
 
   const visiblePaymentRecords = paymentRecords.slice(0, visiblePaymentCount);
   const hasMorePayments = visiblePaymentCount < paymentRecords.length;
+
+  const userOrderGroups = useMemo(() => {
+    const groups = new Map();
+
+    (stats?.users || []).forEach((user) => {
+      const userId = String(user.id);
+      groups.set(userId, {
+        id: userId,
+        name: user.name || "User not available",
+        email: user.email || "Email not available",
+        user,
+        orders: [],
+      });
+    });
+
+    (stats?.templateOrders || []).forEach((order) => {
+      const userId = order.user?.id
+        ? String(order.user.id)
+        : `unknown-${order.user?.email || order.id}`;
+      const group = groups.get(userId) || {
+        id: userId,
+        name: order.user?.name || "User not available",
+        email: order.user?.email || "Email not available",
+        user: order.user,
+        orders: [],
+      };
+
+      group.orders.push(order);
+      groups.set(userId, group);
+    });
+
+    return Array.from(groups.values()).filter((group) =>
+      group.orders.some((order) => order.status === "PAID"),
+    );
+  }, [stats]);
+  const displayedTemplateOrderCount = userOrderGroups.reduce(
+    (count, group) => count + group.orders.length,
+    0,
+  );
+  const searchTerm = teamMemberSearch.trim().toLowerCase();
+  const filteredUserOrderGroups = userOrderGroups.filter(
+    (group) =>
+      !searchTerm ||
+      group.name.toLowerCase().includes(searchTerm) ||
+      group.email.toLowerCase().includes(searchTerm),
+  );
 
   const summaryCards = useMemo(() => {
     if (!stats?.totals) return [];
@@ -594,6 +684,173 @@ export default function AdminDashboardPage() {
                   </div>
                 )}
               </section>
+            </section>
+          ) : null}
+
+          {selectedNav === "Team Edit Template" ? (
+            <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-3">
+                  <FaUsers className="shrink-0 text-xl text-[#861E1D]" />
+                  <h2 className="text-xl font-black text-[#681716] font-georgia sm:text-2xl">
+                    Team Edit Templates
+                  </h2>
+                  <span className="text-sm font-semibold text-slate-500">
+                    {userOrderGroups.length} users · {displayedTemplateOrderCount} orders
+                  </span>
+                </div>
+                <label className="relative block w-full sm:max-w-xs">
+                  <FiSearch
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg text-slate-500"
+                  />
+                  <input
+                    type="search"
+                    value={teamMemberSearch}
+                    onChange={(event) => setTeamMemberSearch(event.target.value)}
+                    placeholder="Search team members..."
+                    aria-label="Search team members"
+                    className="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm font-medium text-slate-800 outline-none transition placeholder:text-slate-500 focus:border-[#861E1D]/40 focus:bg-white"
+                  />
+                </label>
+              </div>
+
+              {filteredUserOrderGroups.length ? (
+                <div className="space-y-2">
+                  {filteredUserOrderGroups.map((group) => {
+                    const isOpen = openUserOrdersId === group.id;
+                    const panelId = `user-orders-${group.id}`;
+                    const nameParts = group.name.trim().split(/\s+/);
+                    const initials =
+                      nameParts.length > 1
+                        ? nameParts
+                            .slice(0, 2)
+                            .map((part) => part[0])
+                            .join("")
+                            .toUpperCase()
+                        : group.name.slice(0, 2).toUpperCase();
+
+                    return (
+                      <article
+                        key={group.id}
+                        className="overflow-hidden rounded-2xl border border-slate-200 bg-[#fbfafc]"
+                      >
+                        <div className="flex items-center gap-4 px-4 py-3 sm:px-5">
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            aria-controls={panelId}
+                            onClick={() =>
+                              setOpenUserOrdersId(isOpen ? null : group.id)
+                            }
+                            className="flex min-w-0 flex-1 cursor-pointer items-center gap-4 text-left"
+                          >
+                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f8dddd] text-base font-black text-[#861E1D]">
+                              {initials}
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block truncate text-[15px] font-bold text-slate-900">
+                                {group.name}
+                              </span>
+                              <span className="mt-0.5 block truncate text-sm font-medium text-slate-500">
+                                {group.email}
+                              </span>
+                            </span>
+                          </button>
+                          {group.user ? (
+                            <button
+                              type="button"
+                              onClick={() => openUserDashboard(group.user)}
+                              disabled={loggingInUserId === group.id}
+                              className="shrink-0 whitespace-nowrap rounded-[10px] bg-[#861E1D] px-2.5 py-1.5 cursor-pointer text-[11px] font-bold text-white transition hover:bg-[#6d1918] disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:py-2.5 sm:text-xs"
+                            >
+                              {loggingInUserId === group.id
+                                ? "Opening dashboard..."
+                                : "Login to Dashboard"}
+                            </button>
+                          ) : null}
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            aria-controls={panelId}
+                            aria-label={`${isOpen ? "Collapse" : "Expand"} ${group.name} orders`}
+                            onClick={() =>
+                              setOpenUserOrdersId(isOpen ? null : group.id)
+                            }
+                            className={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#f8e9eb] text-lg text-[#861E1D] transition-transform ${
+                              isOpen ? "rotate-180" : ""
+                            }`}
+                          >
+                            <FiChevronDown aria-hidden="true" />
+                          </button>
+                        </div>
+
+                        {isOpen ? (
+                          <div
+                            id={panelId}
+                            className="space-y-4 border-t border-slate-200 p-4 sm:p-5"
+                          >
+                            {group.orders.map((order) => (
+                              <div
+                                key={order.id}
+                                className="rounded-2xl border border-slate-200 bg-white p-5"
+                              >
+                                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                                  <div className="grid flex-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                    {[
+                                      ["Database order ID", order.databaseOrderId],
+                                      ["Order ID", order.razorpayOrderId],
+                                      ["Payment ID", order.razorpayPaymentId || "Not available"],
+                                      ["Order date", new Date(order.createdAt).toLocaleString("en-IN")],
+                                      ["Mobile number", order.user?.mobileNumber || "Not available"],
+                                      ["Template", order.template?.title || "Template not available"],
+                                      ["Template ID", order.template?.id || "Not available"],
+                                      [
+                                        "Service",
+                                        order.serviceType === "team-edit"
+                                          ? "Team Edit"
+                                          : "Self Edit",
+                                      ],
+                                      [
+                                        "Amount",
+                                        `${order.currency || ""} ${(Number(order.amount || 0) / 100).toLocaleString("en-IN", {
+                                          minimumFractionDigits: 2,
+                                          maximumFractionDigits: 2,
+                                        })}`,
+                                      ],
+                                      ["Payment status", order.status],
+                                    ].map(([label, value]) => (
+                                      <div key={label} className="min-w-0">
+                                        <div className="text-[10px] font-black uppercase tracking-wide text-slate-500">
+                                          {label}
+                                        </div>
+                                        <div className="mt-1 break-all text-sm font-bold text-slate-900">
+                                          {value}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                            {!group.orders.length ? (
+                              <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-sm font-semibold text-slate-500">
+                                No template orders found for this user.
+                              </div>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm font-semibold text-slate-500">
+                  {userOrderGroups.length
+                    ? "No team members match your search."
+                    : "No users with purchased templates found."}
+                </div>
+              )}
             </section>
           ) : null}
 
