@@ -63,7 +63,7 @@ export default function MarriageCountdown({ data }) {
   const rsvpText = data?.coupleMessageRsvpText || "Click the link to RSVP";
   const rsvpMode = data?.rsvpMode || data?.customData?.rsvpMode || "whatsapp";
   const whatsappNumber =
-    data?.whatsappNumber || data?.customData?.whatsappNumber || "919876543210";
+    data?.whatsappNumber || data?.customData?.whatsappNumber || "919910130963";
   const rsvpFields = Array.isArray(data?.rsvpFields)
     ? data.rsvpFields
     : Array.isArray(data?.customData?.rsvpFields)

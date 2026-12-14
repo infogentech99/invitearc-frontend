@@ -86,9 +86,9 @@ export default function AuthModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 px-4 py-8">
+    <div className="fixed inset-0 z-[300] flex items-center justify-center overflow-y-auto bg-slate-950/70 px-4 py-8">
       <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
-      <div className="relative z-10 w-full max-w-xl rounded-3xl bg-white p-8 shadow-2xl">
+      <div className="relative z-10 max-h-[calc(100dvh-4rem)] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-8 shadow-2xl">
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-semibold text-slate-900">

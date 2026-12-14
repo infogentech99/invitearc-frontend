@@ -61,7 +61,7 @@ const initialData = {
   rsvpMode: "whatsapp",
   rsvpWhatsappButtonText: "Click the link to RSVP",
   rsvpFormButtonText: "Fill RSVP Form",
-  whatsappNumber: "919876543210",
+  whatsappNumber: "919910130963",
   rsvpGoogleFormLink: "",
 
   events: [

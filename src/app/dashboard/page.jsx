@@ -117,9 +117,9 @@ export default function DashboardPage() {
           )}
         </div>
 
-        <section className="w-full rounded-[22px] border border-[#e3e3e3] bg-white px-7 py-5 shadow-sm mt-8">
+        {/* <section className="w-full rounded-[22px] border border-[#e3e3e3] bg-white px-7 py-5 shadow-sm mt-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            {/* Left Content */}
+      
             <div className="flex items-center gap-5">
               <div className="flex md:h-18 md:w-18 h-10.5 w-10.5 shrink-0 items-center justify-center rounded-full bg-[#f8e5e4]">
                 <svg
@@ -159,7 +159,7 @@ export default function DashboardPage() {
                 </svg>
               </div>
 
-              {/* Text */}
+        
               <div>
                 <p className="mb-1 text-[12px] font-bold uppercase tracking-[4px] text-[#bd807d] font-georgia">
                   Need Help Editing?
@@ -176,12 +176,11 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* Contact Support Button */}
             <a
               href="tel:+919910130963"
               className="group flex min-w-[290px] items-center justify-center gap-3 cursor-pointer rounded-full bg-[#a52a27] px-7 py-4 text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#8f211f] hover:shadow-md"
             >
-              {/* Chat Icon */}
+             
               <svg
                 width="23"
                 height="23"
@@ -200,7 +199,7 @@ export default function DashboardPage() {
 
               <span>Contact Support Team</span>
 
-              {/* Arrow */}
+            
               <svg
                 width="18"
                 height="18"
@@ -218,7 +217,7 @@ export default function DashboardPage() {
               </svg>
             </a>
           </div>
-        </section>
+        </section> */}
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {fetching ? (

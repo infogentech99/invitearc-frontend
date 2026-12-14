@@ -140,12 +140,13 @@ export default function CoupleMessage({ data }) {
             <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 lg:gap-4 gap-10 sm:gap-16 md:mt-15">
               
               <div className="flex flex-col items-center justify-center text-center 3xl:w-80">
-                <img
-                  // src={assets.weather}
-                  src={data?.coupleMessageWeatherImage || assets.weather}
-                  alt="weather"
-                  className="lg:h-20 lg:w-24 h-26 w-32 "
-                /> 
+                {data?.coupleMessageWeatherImage !== "" && (
+                  <img
+                    src={data?.coupleMessageWeatherImage || assets.weather}
+                    alt="weather"
+                    className="lg:h-20 lg:w-24 h-26 w-32 "
+                  />
+                )}
                 <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond">
                   {weatherTitle}
                 </h2>
@@ -155,12 +156,13 @@ export default function CoupleMessage({ data }) {
               </div>
 
               <div className="flex flex-col items-center justify-center text-center ">
-                <img
-                  // src={assets.location}
-                  src={data?.coupleMessageLocationImage || assets.location}
-                  alt="car"
-                  className="lg:h-20 lg:w-24 h-26 w-32 "
-                />
+                {data?.coupleMessageLocationImage !== "" && (
+                  <img
+                    src={data?.coupleMessageLocationImage || assets.location}
+                    alt="car"
+                    className="lg:h-20 lg:w-24 h-26 w-32 "
+                  />
+                )}
                 <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond">
                   {locationTitle}
                 </h2>
@@ -183,12 +185,13 @@ export default function CoupleMessage({ data }) {
 
 
               <div className="flex flex-col items-center justify-center text-center 3xl:w-80">
-                <img
-                  // src={assets.car}
-                   src={data?.coupleMessageParkingImage || assets.car}
-                  alt="car"
-                  className="lg:h-20 lg:w-24 h-26 w-32 "
-                />
+                {data?.coupleMessageParkingImage !== "" && (
+                  <img
+                    src={data?.coupleMessageParkingImage || assets.car}
+                    alt="car"
+                    className="lg:h-20 lg:w-24 h-26 w-32 "
+                  />
+                )}
                 <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond">
                   {parkingTitle}
                 </h2>

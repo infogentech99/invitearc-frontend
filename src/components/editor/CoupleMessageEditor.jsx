@@ -1,20 +1,17 @@
+import { X } from "lucide-react";
+
 export default function CoupleMessageEditor({
   coupleMessageFields = [],
   editorData = {},
+  defaultImages = {},
   updateCoupleMessageField,
-  toggleFieldVisibility,
   handleCoupleImageUpload,
   handleCoupleMessageImageUpload,
   // handleReplaceCoupleMessageImage,
   removeCoupleMessageImage,
 }) {
-  const hiddenFields = Array.isArray(editorData.hiddenFields)
-    ? editorData.hiddenFields
-    : [];
-
   const renderField = (field) => {
     const name = field.name || field.key || field;
-    const isHidden = hiddenFields.includes(name);
     const label =
       field.label ||
       name
@@ -25,30 +22,40 @@ export default function CoupleMessageEditor({
 
     if (type === "image") {
       const imageKey = name.includes(".") ? name.split(".")[1] : name;
-      const previewImage = name.includes(".")
+      const uploadedImage = name.includes(".")
         ? editorData?.coupleMessageImages?.[imageKey]
-        : editorData?.[name] || editorData?.[imageKey];
+        : editorData?.[name] ?? editorData?.[imageKey];
+      const defaultImage = field.defaultValue || defaultImages[name];
+      const hasRemovedImage = uploadedImage === "";
+      const hasUploadedImage = Boolean(uploadedImage);
+      const previewImage = hasRemovedImage
+        ? ""
+        : uploadedImage || defaultImage;
+      const removeImage = () => {
+        if (name.includes(".")) {
+          updateCoupleMessageField("coupleMessageImages", {
+            ...editorData?.coupleMessageImages,
+            [imageKey]: "",
+          });
+          return;
+        }
+
+        updateCoupleMessageField(name, "");
+      };
 
       return (
         <div
           key={name}
-          className={`group space-y-3 transition-opacity ${isHidden ? "opacity-50" : ""}`}
+          className="space-y-3"
         >
-          <div className="flex items-center gap-3">
+          <div>
             <label className="block text-sm font-semibold text-slate-800">
               {label}
             </label>
-            <button
-              type="button"
-              onClick={() => toggleFieldVisibility(name)}
-              className="text-xs text-slate-500 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
-            >
-              {isHidden ? "Show" : "Remove"}
-            </button>
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="w-32 h-24 rounded-lg border border-slate-200 overflow-hidden bg-slate-100 flex items-center justify-center">
+            <div className="relative flex h-24 w-32 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
               {previewImage ? (
                 <img
                   src={previewImage}
@@ -60,11 +67,22 @@ export default function CoupleMessageEditor({
                   No Image
                 </span>
               )}
+              {previewImage && (
+                <button
+                  type="button"
+                  onClick={removeImage}
+                  aria-label={`Remove ${label} from the invitation`}
+                  title="Remove image from invitation"
+                  className="absolute right-1 top-1 rounded-full border border-slate-200 bg-white/90 p-1 text-slate-700 shadow-sm transition hover:bg-white cursor-pointer"
+                >
+                  <X size={14} />
+                </button>
+              )}
             </div>
 
             <div className="flex flex-col gap-1">
               <label className="inline-flex cursor-pointer items-center rounded-xl bg-[#861E1D] px-4 py-2 text-sm font-normal text-white hover:bg-[#6f191c]">
-                {previewImage ? "Change Image" : "Choose File"}
+                {hasUploadedImage ? "Change Image" : "Choose File"}
 
                 <input
                   type="file"
@@ -75,7 +93,13 @@ export default function CoupleMessageEditor({
               </label>
 
               <p className="text-xs text-slate-500">
-                {previewImage ? "Image uploaded successfully ✓" : "No file selected"}
+                {hasRemovedImage
+                  ? null
+                  : hasUploadedImage
+                    ? "Custom image uploaded"
+                    : defaultImage
+                      ? "Using template default image"
+                      : "No file selected"}
               </p>
             </div>
           </div>
@@ -89,19 +113,12 @@ export default function CoupleMessageEditor({
       return (
         <div
           key={name}
-          className={`group space-y-2 transition-opacity ${isHidden ? "opacity-50" : ""}`}
+          className="space-y-2"
         >
-          <div className="flex items-center gap-3">
+          <div>
             <label className="block text-sm font-semibold text-slate-800 font-georgia">
               {label}
             </label>
-            <button
-              type="button"
-              onClick={() => toggleFieldVisibility(name)}
-              className="text-xs text-slate-500 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
-            >
-              {isHidden ? "Show" : "Remove"}
-            </button>
           </div>
           <input
             type="file"
@@ -129,7 +146,7 @@ export default function CoupleMessageEditor({
                 return (
                   <div
                     key={index}
-                    className="w-30 rounded-2xl border border-slate-200 bg-white p-2"
+                    className="relative w-30 rounded-2xl border border-slate-200 bg-white p-2"
                   >
                     {src ? (
                       <img
@@ -145,9 +162,11 @@ export default function CoupleMessageEditor({
                     <button
                       type="button"
                       onClick={() => removeCoupleMessageImage(index)}
-                      className="mt-2 w-full text-xs font-semibold text-rose-600 cursor-pointer"
+                      aria-label={`Remove couple image ${index + 1}`}
+                      title="Remove image"
+                      className="absolute right-3 top-3 rounded-full border border-slate-200 bg-white/90 p-1 text-slate-700 shadow-sm transition hover:bg-white cursor-pointer"
                     >
-                      Remove
+                      <X size={14} />
                     </button>
                    
                   </div>
@@ -162,19 +181,12 @@ export default function CoupleMessageEditor({
     return (
       <div
         key={name}
-        className={`group space-y-2 transition-opacity ${isHidden ? "opacity-50" : ""}`}
+        className="space-y-2"
       >
-        <div className="flex items-center gap-3">
+        <div>
           <label className="block text-sm font-semibold text-slate-800 font-georgia">
             {label}
           </label>
-          <button
-            type="button"
-            onClick={() => toggleFieldVisibility(name)}
-            className="text-xs text-slate-500 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
-          >
-            {isHidden ? "Show" : "Remove"}
-          </button>
         </div>
         {type === "textarea" ? (
           <textarea

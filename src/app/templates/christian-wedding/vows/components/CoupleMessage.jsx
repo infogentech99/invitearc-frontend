@@ -47,7 +47,7 @@ export default function CoupleMessage({ data }) {
   const rsvpMode = data?.rsvpMode || data?.customData?.rsvpMode || "whatsapp";
 
   const whatsappNumber =
-    data?.whatsappNumber || data?.customData?.whatsappNumber || "919876543210";
+    data?.whatsappNumber || data?.customData?.whatsappNumber || "919910130963";
 
   const whatsappHref = `https://wa.me/${String(whatsappNumber).replace(/\D/g, "")}`;
   const rsvpSectionHeading =

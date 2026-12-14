@@ -81,7 +81,7 @@ export default function CoupleMessage({ data }) {
   const rsvpMode = data?.rsvpMode || data?.customData?.rsvpMode || "whatsapp";
 
   const whatsappNumber =
-    data?.whatsappNumber || data?.customData?.whatsappNumber || "919876543210";
+    data?.whatsappNumber || data?.customData?.whatsappNumber || "919910130963";
 
   const whatsappHref = `https://wa.me/${String(whatsappNumber).replace(/\D/g, "")}`;
   const rsvpSectionHeading =
@@ -217,11 +217,13 @@ export default function CoupleMessage({ data }) {
         <div className="flex justify-center mt-10 md:mt-20 pb-10 md:pb-0 md:px-10 lg:px-10">
           <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-10 md:gap-20 lg:gap-0 3xl:gap-0 3xl:px-80 md:px-0 px-20">
             <div className=" flex flex-col items-center justify-center text-center">
-              <img
-                src={data?.coupleMessageWeatherImage || assets.weather}
-                alt="weather"
-                className="w-31 h-25 md:w-24 md:h-22 lg:w-33 lg:h-26"
-              />
+              {data?.coupleMessageWeatherImage !== "" && (
+                <img
+                  src={data?.coupleMessageWeatherImage || assets.weather}
+                  alt="weather"
+                  className="w-31 h-25 md:w-24 md:h-22 lg:w-33 lg:h-26"
+                />
+              )}
               <h2 className="eb-garamond font-normal text-[40px] md:text-3xl lg:text-[42px] text-[#FFD74B] mt-1">
                 {weatherTitle}
               </h2>
@@ -231,11 +233,13 @@ export default function CoupleMessage({ data }) {
             </div>
             <hr className="hidden lg:block lg:rotate-90 lg:w-65 lg:border-2 border-[#FFD74B] lg:my-28" />
             <div className=" flex flex-col items-center justify-center text-center">
-              <img
-                src={data?.coupleMessageStaffImage || assets.staff}
-                alt="drive"
-                className="w-28 h-35 md:w-17 md:h-23 lg:w-21 lg:h-27"
-              />
+              {data?.coupleMessageStaffImage !== "" && (
+                <img
+                  src={data?.coupleMessageStaffImage || assets.staff}
+                  alt="drive"
+                  className="w-28 h-35 md:w-17 md:h-23 lg:w-21 lg:h-27"
+                />
+              )}
               <h2 className="eb-garamond font-normal text-[40px] md:text-3xl lg:text-[42px] text-[#FFD74B] mt-1">
                 {StaffTitle}
               </h2>
@@ -245,11 +249,13 @@ export default function CoupleMessage({ data }) {
             </div>
             <hr className="hidden lg:block lg:rotate-90 lg:w-65 lg:border-2 border-[#FFD74B] lg:my-28" />
             <div className=" flex flex-col items-center justify-center text-center">
-              <img
-                src={data?.coupleMessageParkingImage || assets.parking}
-                alt="car"
-                className="w-31 h-25 md:w-26 md:h-23 lg:w-30 lg:h-27"
-              />
+              {data?.coupleMessageParkingImage !== "" && (
+                <img
+                  src={data?.coupleMessageParkingImage || assets.parking}
+                  alt="car"
+                  className="w-31 h-25 md:w-26 md:h-23 lg:w-30 lg:h-27"
+                />
+              )}
               <h2 className="eb-garamond font-normal text-[40px] md:text-3xl lg:text-[42px] text-[#FFD74B] mt-1">
                 {parkingTitle}
               </h2>

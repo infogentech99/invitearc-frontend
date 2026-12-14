@@ -1,16 +1,19 @@
 "use client";
 
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import axios from "axios";
 
 import config from "../../../config/config";
 import { AuthContext } from "../../../context/AuthContext";
 import { templateComponents } from "../../templates/templateLoader";
+import { prepareTemplateData } from "../../templates/prepareTemplateData";
 
 export default function PreviewPage() {
   const { token, loading: authLoading } = useContext(AuthContext);
 const [liveData, setLiveData] = useState(null);
+  const templatePreviewRef = useRef(null);
+  const originalDisplaysRef = useRef(new WeakMap());
   const params = useParams();
   const templateId = params.id;
 
@@ -141,6 +144,59 @@ if (event.data?.type === "SCROLL_TO_COUNTDOWN") {
   };
 }, []);
 
+useEffect(() => {
+  const root = templatePreviewRef.current;
+  if (!root) return;
+
+  const textElements = "h1,h2,h3,h4,h5,h6,p,span,a,li,label,small";
+  const meaningfulChildren = "img,svg,video,canvas,iframe,input,button,hr";
+  const originalDisplays = originalDisplaysRef.current;
+
+  const hideEmptyText = () => {
+    root.querySelectorAll(textElements).forEach((element) => {
+      const isEmpty =
+        !element.textContent?.trim() &&
+        !element.querySelector(meaningfulChildren);
+
+      if (isEmpty) {
+        if (!originalDisplays.has(element)) {
+          originalDisplays.set(
+            element,
+            {
+              value: element.style.getPropertyValue("display"),
+              priority: element.style.getPropertyPriority("display"),
+            },
+          );
+        }
+        element.style.setProperty("display", "none", "important");
+      } else if (originalDisplays.has(element)) {
+        const originalDisplay = originalDisplays.get(element);
+        element.style.removeProperty("display");
+        if (originalDisplay.value) {
+          element.style.setProperty(
+            "display",
+            originalDisplay.value,
+            originalDisplay.priority,
+          );
+        }
+        originalDisplays.delete(element);
+      }
+    });
+
+  };
+
+  hideEmptyText();
+
+  const observer = new MutationObserver(hideEmptyText);
+  observer.observe(root, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+
+  return () => observer.disconnect();
+}, [template, liveData]);
+
 
 
 
@@ -172,18 +228,24 @@ if (event.data?.type === "SCROLL_TO_COUNTDOWN") {
     );
   }
 
-  const templateData = {
-  ...template.templateId.defaultData,
-  ...template.customData,
-  ...(liveData || {}),
-};
+  const templateSlug = template.templateId?.slug;
+  const templateData = prepareTemplateData(
+    {
+      ...template.templateId.defaultData,
+      ...template.customData,
+      ...(liveData || {}),
+    },
+    templateSlug,
+  );
 
   return (
-    <TemplateComponent
-      data={templateData}
-      token={token}
-      templateId={templateId}
-      isOwner={true}
-    />
+    <div ref={templatePreviewRef} style={{ display: "contents" }}>
+      <TemplateComponent
+        data={templateData}
+        token={token}
+        templateId={templateId}
+        isOwner={true}
+      />
+    </div>
   );
 }

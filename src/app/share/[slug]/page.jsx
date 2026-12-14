@@ -16,6 +16,7 @@ import faithTemplate from "../../templates/christian-wedding/faith/page";
 import beyondTemplate from "../../templates/christian-wedding/beyond/page";
 import lovelleTemplate from "../../templates/christian-wedding/lovelle/page";
 import agapeTemplate from "../../templates/christian-wedding/agape/page";
+import { prepareTemplateData } from "../../templates/prepareTemplateData";
 
 export const dynamic = "force-dynamic";
 
@@ -163,7 +164,10 @@ export default async function SharePage({ params }) {
     <main className="min-h-screen">
       {TemplateComponent ? (
         <TemplateComponent
-          data={template.customData || template.templateId.defaultData}
+          data={prepareTemplateData(
+            template.customData || template.templateId.defaultData,
+            template.templateId.slug,
+          )}
           isOwner={false}
         />
       ) : (

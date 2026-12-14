@@ -72,7 +72,7 @@ const initialData = {
   coupleMessageParkingDetails: "Valet parking for all our guests will be available at the venue.",
   coupleMessageRouteLink: "https://maps.app.goo.gl/fKxi3eDGsTSd5Aaz6?g_st=ic",
   rsvpMode: "whatsapp",
-  whatsappNumber: "919876543210",
+  whatsappNumber: "919910130963",
   rsvpFields: [],
   noteText: "Note: Themes optional, vibes unmatched",
   events: [
@@ -434,7 +434,7 @@ export default function Home({
 
           <div className="flex justify-center mt-20 flex-wrap lg:px-0 md:px-10 px-12" id="events-section">
 
-            <div
+            {/* <div
               className={`grid gap-16 lg:gap-26 lg:px-18 3xl:px-0 ${data?.events?.length === 1
                 ? "grid-cols-1 justify-items-center"
                 : data?.events?.length === 2
@@ -486,7 +486,105 @@ export default function Home({
                 </div>
               ))}
 
+            </div> */}
+
+
+
+<div className="flex justify-center mt-20 flex-wrap lg:px-0 md:px-10 px-12" id="events-section">
+  <div
+    className={`grid gap-16 lg:gap-26 lg:px-18 3xl:px-0 ${
+      data?.events?.length === 1
+        ? "grid-cols-1 justify-items-center"
+        : data?.events?.length === 2
+          ? "grid-cols-2 justify-items-center"
+          : "grid-cols-1 sm:grid-cols-3"
+    }`}
+  >
+    {(data?.events || []).map((event, i) => {
+      // Hide completely empty events
+      const hasContent =
+        event.image ||
+        event.title_ceremony ||
+        event.date ||
+        event.time ||
+        event.theme ||
+        event.venue ||
+        event.venue_address ||
+        event.link;
+
+      if (!hasContent) return null;
+
+      return (
+        <div key={i} className="flex flex-col items-center text-center">
+
+          {event.image && (
+            <div className="mb-4 w-full rounded-3xl">
+              <img
+                src={event.image}
+                alt={event.title_ceremony || `Event ${i + 1}`}
+                className="h-full w-full object-cover"
+              />
             </div>
+          )}
+
+          {event.title_ceremony && (
+            <h2 className="text-white font-Cormorant-upright lg:text-[45px] md:text-2xl text-[37px] mt-4 font-bold">
+              {event.title_ceremony}
+            </h2>
+          )}
+
+          {(event.date || event.time) && (
+            <p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2">
+              {event.date && (
+                <span className="text-[22px] block">{event.date}</span>
+              )}
+              {event.time && (
+                <span className="text-[22px] block">{event.time}</span>
+              )}
+            </p>
+          )}
+
+          {event.theme && (
+            <p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2">
+              <span className="text-[20px]">{event.theme}</span>
+            </p>
+          )}
+
+          {(event.venue || event.venue_address) && (
+            <p className="text-white font-Cormorant-upright text-[14px] sm:text-base">
+              {event.venue && (
+                <span className="text-[18px] block">{event.venue}</span>
+              )}
+
+              {event.venue_address &&
+                event.venue_address.split("\n").filter(Boolean).map((line, li) => (
+                  <span key={li} className="block">
+                    {line}
+                  </span>
+                ))}
+            </p>
+          )}
+
+          {event.link && (
+            <a
+              href={event.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white underline md:text-[16px] text-[14px] mt-2 font-cormorant"
+            >
+              View Directions
+            </a>
+          )}
+
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+
+
+
           </div>
 
           <div className="flex justify-center md:mt-20 mt-10"><p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2">

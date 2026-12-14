@@ -19,6 +19,7 @@ import { IoMdArrowRoundBack } from "react-icons/io";
 import {
   getTemplateFieldConfig,
   templateComponents,
+  templateImageDefaults,
   templateAssets,
 } from "../../../templates/templateLoader";
 import { assets as starlightAssets } from "../../../templates/sikh-wedding/starlight/assets";
@@ -84,11 +85,45 @@ export default function EditTemplatePage() {
   const [editorData, setEditorData] = useState({});
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
+  const [teamEditProcessing, setTeamEditProcessing] = useState(false);
+  const [razorpayReady, setRazorpayReady] = useState(
+    () => typeof window !== "undefined" && Boolean(window.Razorpay),
+  );
+  const [country, setCountry] = useState("IN");
+  const [countryLoaded, setCountryLoaded] = useState(false);
   const [shareSaving, setShareSaving] = useState(false);
   const [previewUploading, setPreviewUploading] = useState(false);
   const [isMusicUploading, setIsMusicUploading] = useState(false);
   const [sharePrefix, setSharePrefix] = useState("");
   const [baseUrl, setBaseUrl] = useState("");
+
+  useEffect(() => {
+    if (window.Razorpay) return;
+
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    script.onload = () => setRazorpayReady(true);
+    script.onerror = () => toast.error("Unable to load payment checkout.");
+    document.body.appendChild(script);
+  }, []);
+
+  useEffect(() => {
+    const fetchCountry = async () => {
+      try {
+        const response = await fetch("/api/country");
+        const data = await response.json();
+        setCountry(data.country || "IN");
+      } catch (error) {
+        console.error("Unable to detect visitor country:", error);
+        setCountry("IN");
+      } finally {
+        setCountryLoaded(true);
+      }
+    };
+
+    fetchCountry();
+  }, []);
 
   const [view, setView] = useState(() => {
     if (typeof window === "undefined") return "mobile";
@@ -526,22 +561,6 @@ export default function EditTemplatePage() {
     }));
   };
 
-  const toggleFieldVisibility = (field) => {
-    setEditorData((prev) => {
-      const hiddenFields = Array.isArray(prev.hiddenFields)
-        ? prev.hiddenFields
-        : [];
-      const isHidden = hiddenFields.includes(field);
-
-      return {
-        ...prev,
-        hiddenFields: isHidden
-          ? hiddenFields.filter((hiddenField) => hiddenField !== field)
-          : [...hiddenFields, field],
-      };
-    });
-  };
-
   const validatePreviewImageFile = async (file) => {
     if (!file) {
       return "No file selected.";
@@ -893,6 +912,91 @@ export default function EditTemplatePage() {
     }
   };
 
+  const upgradeToTeamEdit = async () => {
+    if (!clientTemplate || !razorpayReady || !window.Razorpay) {
+      toast.error("Payment checkout is not ready. Please try again.");
+      return;
+    }
+
+    setTeamEditProcessing(true);
+    try {
+      const response = await axios.post(
+        `${config.api.baseUrl}/api/client-templates/${templateId}/team-edit/create-order`,
+        { country },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          withCredentials: true,
+        },
+      );
+      const orderData = response.data?.data;
+      if (!orderData) {
+        throw new Error("Unable to create the Team Edit payment.");
+      }
+
+      const razorpay = new window.Razorpay({
+        key: orderData.key,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        order_id: orderData.orderId,
+        name: "InviteArc",
+        description: `${clientTemplate.templateId?.title || "Invitation"} - Team Edit`,
+        handler: async (paymentResponse) => {
+          try {
+            const verificationResponse = await axios.post(
+              `${config.api.baseUrl}/api/client-templates/verify-payment`,
+              {
+                razorpayOrderId: paymentResponse.razorpay_order_id,
+                razorpayPaymentId: paymentResponse.razorpay_payment_id,
+                razorpaySignature: paymentResponse.razorpay_signature,
+              },
+              {
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                },
+                withCredentials: true,
+              },
+            );
+            setClientTemplate(verificationResponse.data.data);
+            toast.success("Team Edit upgrade purchased successfully.");
+          } catch (error) {
+            console.error("Team Edit payment verification failed:", error);
+            toast.error(
+              error.response?.data?.message ||
+                "Payment received, but verification failed. Please contact support.",
+            );
+          } finally {
+            setTeamEditProcessing(false);
+          }
+        },
+        modal: {
+          ondismiss: () => setTeamEditProcessing(false),
+        },
+        theme: {
+          color: "#861E1D",
+        },
+      });
+
+      razorpay.on("payment.failed", (paymentFailure) => {
+        console.error("Team Edit payment failed:", paymentFailure.error);
+        toast.error(
+          paymentFailure.error?.description || "Team Edit payment failed.",
+        );
+        setTeamEditProcessing(false);
+      });
+      razorpay.open();
+    } catch (error) {
+      console.error("Unable to start Team Edit checkout:", error);
+      toast.error(
+        error.response?.data?.message ||
+          error.message ||
+          "Unable to initiate Team Edit payment.",
+      );
+      setTeamEditProcessing(false);
+    }
+  };
+
   const [activeTab, setActiveTab] = useState("details");
   const [selectedEventIndex, setSelectedEventIndex] = useState(null);
 
@@ -926,18 +1030,75 @@ export default function EditTemplatePage() {
     <main className="bg-slate-50 min-h-screen text-slate-900">
       <section className="mx-auto w-full  px-4 py-10 sm:px-8 lg:px-12">
         <div className="flex min-h-screen flex-col gap-6 rounded-3xl lg:bg-white  lg:shadow-sm lg:p-8">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex justify-between md:gap-0 ">
-              <button
-                type="button"
-                onClick={() => router.push("/dashboard")}
-                className="flex  gap-2 justify-center items-center rounded-full border-2 border-[#861E1D] bg-white px-4 py-2 text-sm font-semibold text-[#861E1D] transition hover:bg-slate-100 cursor-pointer"
-              >
-                <IoMdArrowRoundBack />
-                Back to dashboard
-              </button>
+          <div className="flex flex-col gap-5">
+            <div className="grid gap-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center">
+              <div className="flex justify-between md:gap-0 ">
+                <button
+                  type="button"
+                  onClick={() => router.push("/dashboard")}
+                  className="flex  gap-2 justify-center items-center rounded-full border-2 border-[#861E1D] bg-white px-4 py-2 text-sm font-semibold text-[#861E1D] transition hover:bg-slate-100 cursor-pointer"
+                >
+                  <IoMdArrowRoundBack />
+                  Back to dashboard
+                </button>
 
-              <div className="flex flex-wrap items-center gap-3 md:hidden">
+                <div className="flex flex-wrap items-center gap-3 md:hidden">
+                  <button
+                    type="button"
+                    onClick={saveEditorChanges}
+                    disabled={saving}
+                    className="inline-flex items-center justify-center rounded-full border-2 border-[#861E1D] cursor-pointer bg-[#861E1D] px-5 py-3 text-sm font-semibold 
+                text-white transition hover:bg-slate-100 disabled:opacity-50 hover:border-2 hover:border-[#861E1D] hover:text-[#861E1D] "
+                  >
+                    {saving ? "Saving..." : "Save changes"}
+                  </button>
+                </div>
+              </div>
+
+              {!clientTemplate?.teamEditPurchased && (
+                <div className="mx-auto flex w-full max-w-2xl flex-col items-center justify-between gap-4 rounded-2xl border border-[#f7bd7c] bg-gradient-to-r from-[#fff5dd] to-[#fffaf0] px-4 py-4 sm:flex-row sm:px-5">
+                  <div className="flex items-center gap-3 text-center sm:text-left">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#fff0d3] text-[#a52a27]">
+                      <LuUsers className="h-6 w-6" />
+                    </span>
+                    <span className="text-sm font-semibold text-[#861E1D] sm:text-base">
+                          Upgrade Plan – Team Edit – Just{" "}
+                          {country === "IN" ? "₹999" : "$45"}{" "}
+                      <span className="font-normal">(One-time)</span>
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={upgradeToTeamEdit}
+                    disabled={
+                      teamEditProcessing || !razorpayReady || !countryLoaded
+                    }
+                    className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#861E1D] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6f191c] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {teamEditProcessing
+                      ? "Processing..."
+                      : !countryLoaded
+                        ? "Loading..."
+                        : "⚡ Upgrade Now"}
+                  </button>
+                </div>
+              )}
+
+              {clientTemplate?.teamEditPurchased && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="mx-auto flex w-full max-w-4xl items-center justify-center gap-4 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-4 text-emerald-800"
+                >
+                  <LuUsers className="h-8 w-8 shrink-0" />
+                  <span className="h-8 w-px bg-emerald-200" aria-hidden="true" />
+                  <span className="text-center text-base font-bold sm:text-xl">
+                    Team Edit Access – Active
+                  </span>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-3 md:block hidden">
                 <button
                   type="button"
                   onClick={saveEditorChanges}
@@ -949,6 +1110,7 @@ export default function EditTemplatePage() {
                 </button>
               </div>
             </div>
+
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-[#861E1D] font-georgia text-center md:mt-0 mt-6">
                 Template editor
@@ -956,18 +1118,6 @@ export default function EditTemplatePage() {
               <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#861E1D] sm:text-4xl font-georgia text-center">
                 Edit your purchased template
               </h1>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 md:block hidden">
-              <button
-                type="button"
-                onClick={saveEditorChanges}
-                disabled={saving}
-                className="inline-flex items-center justify-center rounded-full border-2 border-[#861E1D] cursor-pointer bg-[#861E1D] px-5 py-3 text-sm font-semibold 
-                text-white transition hover:bg-slate-100 disabled:opacity-50 hover:border-2 hover:border-[#861E1D] hover:text-[#861E1D] "
-              >
-                {saving ? "Saving..." : "Save changes"}
-              </button>
             </div>
 
             <div className="mt-4 mb-4 block md:hidden">
@@ -1261,8 +1411,8 @@ export default function EditTemplatePage() {
                     <CoupleMessageEditor
                       coupleMessageFields={coupleMessageFields}
                       editorData={editorData}
+                      defaultImages={templateImageDefaults?.[templateSlug] || {}}
                       updateCoupleMessageField={updateCoupleMessageField}
-                      toggleFieldVisibility={toggleFieldVisibility}
                       handleCoupleImageUpload={handleCoupleImageUpload}
                       handleCoupleMessageImageUpload={
                         handleCoupleMessageImageUpload
