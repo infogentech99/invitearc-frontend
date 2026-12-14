@@ -19,6 +19,7 @@ export default function AdminDashboardPage() {
   const [selectedNav, setSelectedNav] = useState("Dashboard");
   const [selectedUser, setSelectedUser] = useState(null);
   const [visiblePaymentCount, setVisiblePaymentCount] = useState(6);
+  const [visibleTeamUpgradeCount, setVisibleTeamUpgradeCount] = useState(10);
   const [loggingInUserId, setLoggingInUserId] = useState(null);
   const [openUserOrdersId, setOpenUserOrdersId] = useState(null);
   const [teamMemberSearch, setTeamMemberSearch] = useState("");
@@ -176,6 +177,19 @@ export default function AdminDashboardPage() {
       group.orders.some((order) => order.status === "PAID"),
     );
   }, [stats]);
+  const teamUpgradeOrders = useMemo(
+    () =>
+      (stats?.templateOrders || []).filter(
+        (order) =>
+          order.orderType === "team-edit-upgrade" ||
+          order.serviceType === "team-edit",
+      ),
+    [stats],
+  );
+  const visibleTeamUpgradeOrders = teamUpgradeOrders.slice(
+    0,
+    visibleTeamUpgradeCount,
+  );
   const displayedTemplateOrderCount = userOrderGroups.reduce(
     (count, group) => count + group.orders.length,
     0,
@@ -299,7 +313,8 @@ export default function AdminDashboardPage() {
             {[
               "Dashboard",
               "Users",
-              "Team Edit Template",
+              "Orders",
+              "Team Upgrades",
               "Payments",
               "Settings",
             ].map((item, index) => (
@@ -687,13 +702,13 @@ export default function AdminDashboardPage() {
             </section>
           ) : null}
 
-          {selectedNav === "Team Edit Template" ? (
+          {selectedNav === "Orders" ? (
             <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-center gap-3">
                   <FaUsers className="shrink-0 text-xl text-[#861E1D]" />
                   <h2 className="text-xl font-black text-[#681716] font-georgia sm:text-2xl">
-                    Team Edit Templates
+                    Orders
                   </h2>
                   <span className="text-sm font-semibold text-slate-500">
                     {userOrderGroups.length} users · {displayedTemplateOrderCount} orders
@@ -849,6 +864,105 @@ export default function AdminDashboardPage() {
                   {userOrderGroups.length
                     ? "No team members match your search."
                     : "No users with purchased templates found."}
+                </div>
+              )}
+            </section>
+          ) : null}
+
+          {selectedNav === "Team Upgrades" ? (
+            <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-xl font-black text-[#681716] font-georgia sm:text-2xl">
+                    Team Edit Upgrades
+                  </h2>
+                  <p className="mt-1 text-sm font-semibold text-slate-500">
+                    {teamUpgradeOrders.length} upgrade orders
+                  </p>
+                </div>
+              </div>
+
+              {teamUpgradeOrders.length ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[760px] border-collapse text-left">
+                    <thead>
+                      <tr className="border-b border-slate-200 text-[11px] font-black uppercase tracking-wide text-slate-500">
+                        <th className="px-3 py-3">User</th>
+                        <th className="px-3 py-3">Template</th>
+                        <th className="px-3 py-3">Order date</th>
+                        <th className="px-3 py-3">Amount</th>
+                        <th className="px-3 py-3">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {visibleTeamUpgradeOrders.map((order) => (
+                        <tr
+                          key={order.id}
+                          className="border-b border-slate-100 last:border-0"
+                        >
+                          <td className="px-3 py-4">
+                            <div className="text-sm font-bold text-slate-900">
+                              {order.user?.name || "User not available"}
+                            </div>
+                            <div className="mt-1 text-xs text-slate-500">
+                              {order.user?.email || "Email not available"}
+                            </div>
+                          </td>
+                          <td className="px-3 py-4 text-sm font-semibold text-slate-800">
+                            {order.template?.title || "Template not available"}
+                          </td>
+                          <td className="px-3 py-4 text-sm text-slate-600">
+                            {new Date(order.createdAt).toLocaleString("en-IN")}
+                          </td>
+                          <td className="px-3 py-4 text-sm font-bold text-slate-900">
+                            {order.currency || ""}{" "}
+                            {(Number(order.amount || 0) / 100).toLocaleString(
+                              "en-IN",
+                              {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2,
+                              },
+                            )}
+                          </td>
+                          <td className="px-3 py-4">
+                            <span
+                              className={`rounded-full px-3 py-1 text-xs font-bold ${
+                                order.status === "PAID"
+                                  ? "bg-emerald-50 text-emerald-700"
+                                  : order.status === "FAILED"
+                                    ? "bg-rose-50 text-rose-700"
+                                    : "bg-amber-50 text-amber-700"
+                              }`}
+                            >
+                              {order.status}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {visibleTeamUpgradeCount < teamUpgradeOrders.length ? (
+                    <div className="mt-5 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVisibleTeamUpgradeCount((currentCount) =>
+                            Math.min(
+                              currentCount + 10,
+                              teamUpgradeOrders.length,
+                            ),
+                          )
+                        }
+                        className="rounded-2xl bg-[#861E1D] px-5 py-4 text-xs font-black uppercase cursor-pointer text-white shadow-sm font-georgia hover:bg-[#6d1918]"
+                      >
+                        Load more team upgrades
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm font-semibold text-slate-500">
+                  No team upgrade orders found.
                 </div>
               )}
             </section>
