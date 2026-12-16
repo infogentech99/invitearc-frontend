@@ -918,7 +918,7 @@ export default function EditTemplatePage() {
     const url =
       country === "IN"
         ? "https://wa.me/919910130963"
-        : "https://calendar.app.google/npDjJTLU9kriV6us8";
+        : "https://calendar.app.google/npDiJTLU9kriV6us8";
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
