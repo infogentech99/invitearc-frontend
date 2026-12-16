@@ -86,7 +86,7 @@ const initialData = {
       theme: "The Pink Edit",
       link: "https://maps.app.goo.gl/TVyrP9mLFCpr4VXA9",
     },
-    
+
     {
       title_ceremony: "Cocktail",
       image: assets.cocktail,
@@ -97,18 +97,18 @@ const initialData = {
       theme: "The Pink Edit",
       link: "https://maps.app.goo.gl/fKxi3eDGsTSd5Aaz6?g_st=ic",
     },
-   
+
     {
       title_ceremony: "Shaadi",
       image: assets.engagement,
       date: "Sunday, 21st June 2026",
       venue: "The Central Park Hotel",
-        venue_address: "Bund Garden Road, Agarkar Nagar\nPune, Maharashtra, 411001",
+      venue_address: "Bund Garden Road, Agarkar Nagar\nPune, Maharashtra, 411001",
       time: "5pm Onwards",
       theme: "The Pink Edit",
       link: "https://maps.app.goo.gl/fKxi3eDGsTSd5Aaz6?g_st=ic",
     },
-   
+
 
   ],
 
@@ -260,7 +260,7 @@ export default function Home({
   return (
 
     <div>
-     
+
       <button
         onClick={() => {
           started ? toggleMusic() : startMusic();
@@ -367,15 +367,15 @@ export default function Home({
 
         <div className=" md:pt-24 pt-4 relative z-10 ">
           <h2 className="text-[#15528A]  text-center leading-tight text-[32px] sm:text-5xl lg:text-[100px] lg:pb-300 3xl:pb-370 md:pb-470 pb-0 flex flex-col items-center gap-y-2" id="details-section">
-            <span className="font-parisienne [text-shadow:2px_2px_4px_rgba(0,0,0,0.4)] font-extrabold">
+            <span className="font-parisienne [text-shadow:2px_2px_4px_rgba(0,0,0,0.4)] font-extrabold" data-preview-field="groomName">
               {data.groomName}
             </span>
             <span className="text-[12px] sm:text-3xl tracking-[10px] font-cormorant [text-shadow:2px_2px_4px_rgba(0,0,0,0.4)]">WEDS</span>
-            <span className="font-parisienne [text-shadow:2px_2px_4px_rgba(0,0,0,0.4)]">{data.brideName}</span>
+            <span className="font-parisienne [text-shadow:2px_2px_4px_rgba(0,0,0,0.4)]" data-preview-field="brideName">{data.brideName}</span>
           </h2>
 
           <div className="flex flex-col items-center text-center gap-6 mt-0  lg:pt-250 pt-150 md:pt-0">
-            <h2 className="text-white md:text-2xl text-[17px] text-center">
+            <h2 className="text-white md:text-2xl text-[17px] text-center" data-preview-field="religiousMantra">
               {data.religiousMantra}
             </h2>
 
@@ -384,55 +384,55 @@ export default function Home({
               alt="idol" width={100} height={100}
               className="md:w-40 w-28 h-auto" />
 
-            <h2 className="text-white lg:text-[30px] md:text-2xl text-[20px] font-Cormorant-upright">
+            <h2 className="text-white lg:text-[30px] md:text-2xl text-[20px] font-Cormorant-upright" data-preview-field="blessingMessage">
               {data.blessingMessage}
-              <br /> {data.grandParentName}
+              <br /><p data-preview-field="grandParentName"> {data.grandParentName}</p>
             </h2>
-            <h2 className="text-white font-Cormorant-upright lg:text-[34px] md:text-2xl text-[26px]">
+            <h2 className="text-white font-Cormorant-upright lg:text-[34px] md:text-2xl text-[26px]" data-preview-field="familyName">
               {data.familyName}
             </h2>
           </div>
 
           <div className="mt-8 text-center">
             <h2 className="text-white font-cormorant 
-            text-3xl sm:text-5xl lg:text-[60px] leading-tight lg:tracking-wide tracking-wider">
+            text-3xl sm:text-5xl lg:text-[60px] leading-tight lg:tracking-wide tracking-wider" data-preview-field="headline">
               {data.headline}
             </h2>
 
-            <p className="text-white font-Cormorant-upright lg:text-[30px] md:text-2xl text-[19px] mt-6">
+            <p className="text-white font-Cormorant-upright lg:text-[30px] md:text-2xl text-[19px] mt-6" data-preview-field="inviteLine">
               {data.inviteLine}
             </p>
 
             <h2 className="text-white font-Cormorant-upright text-center mt-14
-            md:text-5xl text-[64px] lg:text-[100px] leading-tight font-bold">
+            md:text-5xl text-[64px] lg:text-[100px] leading-tight font-bold" data-preview-field="groomName">
               {data.groomName}
             </h2>
 
-            <p className="text-white font-Cormorant-upright lg:text-[30px] md:text-2xl mt-2 text-[16px] whitespace-pre-line">
+            <p className="text-white font-Cormorant-upright lg:text-[30px] md:text-2xl mt-2 text-[16px] whitespace-pre-line" data-preview-field="groomDetails">
               {data.groomDetails}
             </p>
 
             <h2 className="text-white font-Cormorant-upright text-center mt-4
             text-[64px] sm:text-7xl lg:text-[100px] leading-tight font-bold">
               <span className="text-white font-Cormorant-upright text-center lg:mt-10 mt-4 
-            md:text-5xl text-[82px] lg:text-[150px] leading-tight">&</span>   <br />
+            md:text-5xl text-[82px] lg:text-[150px] leading-tight" data-preview-field="brideName">&</span>   <br />
               {data.brideName}
             </h2>
 
-            <p className="text-white font-Cormorant-upright lg:text-[30px] md:text-2xl text-[16px] mt-2 whitespace-pre-line">
+            <p className="text-white font-Cormorant-upright lg:text-[30px] md:text-2xl text-[16px] mt-2 whitespace-pre-line" data-preview-field="brideDetails">
               {data.brideDetails}
             </p>
-            <p className="text-white font-Cormorant-upright lg:text-[30px] md:text-2xl text-[16px] mt-2 whitespace-pre-line">
+            <p className="text-white font-Cormorant-upright lg:text-[30px] md:text-2xl text-[16px] mt-2 whitespace-pre-line" data-preview-field="brideGrandParentsName">
               {data.brideGrandParentsName}
             </p>
 
-            <p className="text-white font-Cormorant-upright lg:text-3xl md:text-2xl text-[24px] mt-8">
+            <p className="text-white font-Cormorant-upright lg:text-3xl md:text-2xl text-[24px] mt-8" data-preview-field="eventIntro">
               {data.eventIntro}
             </p>
 
           </div>
 
-          <div className="flex justify-center mt-20 flex-wrap lg:px-0 md:px-10 px-12" id="events-section">
+          <div className="flex justify-center mt-20 flex-wrap lg:px-0 md:px-10 px-12" id="events-section" >
 
             {/* <div
               className={`grid gap-16 lg:gap-26 lg:px-18 3xl:px-0 ${data?.events?.length === 1
@@ -490,106 +490,105 @@ export default function Home({
 
 
 
-<div className="flex justify-center mt-20 flex-wrap lg:px-0 md:px-10 px-12" id="events-section">
-  <div
-    className={`grid gap-16 lg:gap-26 lg:px-18 3xl:px-0 ${
-      data?.events?.length === 1
-        ? "grid-cols-1 justify-items-center"
-        : data?.events?.length === 2
-          ? "grid-cols-2 justify-items-center"
-          : "grid-cols-1 sm:grid-cols-3"
-    }`}
-  >
-    {(data?.events || []).map((event, i) => {
-      // Hide completely empty events
-      const hasContent =
-        event.image ||
-        event.title_ceremony ||
-        event.date ||
-        event.time ||
-        event.theme ||
-        event.venue ||
-        event.venue_address ||
-        event.link;
+            <div className="flex justify-center mt-20 flex-wrap lg:px-0 md:px-10 px-12" id="events-section">
+              <div
+                className={`grid gap-16 lg:gap-26 lg:px-18 3xl:px-0 ${data?.events?.length === 1
+                  ? "grid-cols-1 justify-items-center"
+                  : data?.events?.length === 2
+                    ? "grid-cols-2 justify-items-center"
+                    : "grid-cols-1 sm:grid-cols-3"
+                  }`}
+              >
+                {(data?.events || []).map((event, i) => {
+                  // Hide completely empty events
+                  const hasContent =
+                    event.image ||
+                    event.title_ceremony ||
+                    event.date ||
+                    event.time ||
+                    event.theme ||
+                    event.venue ||
+                    event.venue_address ||
+                    event.link;
 
-      if (!hasContent) return null;
+                  if (!hasContent) return null;
 
-      return (
-        <div key={i} className="flex flex-col items-center text-center">
+                  return (
+                    <div key={i} className="flex flex-col items-center text-center">
 
-          {event.image && (
-            <div className="mb-4 w-full rounded-3xl">
-              <img
-                src={event.image}
-                alt={event.title_ceremony || `Event ${i + 1}`}
-                className="h-full w-full object-cover"
-              />
+                      {event.image && (
+                        <div className="mb-4 w-full rounded-3xl">
+                          <img
+                            src={event.image}
+                            alt={event.title_ceremony || `Event ${i + 1}`}
+                            className="h-full w-full object-cover" data-preview-field="image"
+                          />
+                        </div>
+                      )}
+
+                      {event.title_ceremony && (
+                        <h2 className="text-white font-Cormorant-upright lg:text-[45px] md:text-2xl text-[37px] mt-4 font-bold" data-preview-field="title_ceremony">
+                          {event.title_ceremony}
+                        </h2>
+                      )}
+
+                      {(event.date || event.time) && (
+                        <p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2" data-preview-field="date">
+                          {event.date && (
+                            <span className="text-[22px] block">{event.date}</span>
+                          )}
+                          {event.time && (
+                            <span className="text-[22px] block">{event.time}</span>
+                          )}
+                        </p>
+                      )}
+
+                      {event.theme && (
+                        <p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2" data-preview-field="theme">
+                          <span className="text-[20px]">{event.theme}</span>
+                        </p>
+                      )}
+
+                      {(event.venue || event.venue_address) && (
+                        <p className="text-white font-Cormorant-upright text-[14px] sm:text-base" data-preview-field="venue">
+                          {event.venue && (
+                            <span className="text-[18px] block">{event.venue}</span>
+                          )}
+
+                          {event.venue_address &&
+                            event.venue_address.split("\n").filter(Boolean).map((line, li) => (
+                              <span key={li} className="block">
+                                {line}
+                              </span>
+                            ))}
+                        </p>
+                      )}
+
+                      {event.link && (
+                        <a
+                          href={event.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-white underline md:text-[16px] text-[14px] mt-2 font-cormorant"
+                        >
+                          View Directions
+                        </a>
+                      )}
+
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          )}
-
-          {event.title_ceremony && (
-            <h2 className="text-white font-Cormorant-upright lg:text-[45px] md:text-2xl text-[37px] mt-4 font-bold">
-              {event.title_ceremony}
-            </h2>
-          )}
-
-          {(event.date || event.time) && (
-            <p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2">
-              {event.date && (
-                <span className="text-[22px] block">{event.date}</span>
-              )}
-              {event.time && (
-                <span className="text-[22px] block">{event.time}</span>
-              )}
-            </p>
-          )}
-
-          {event.theme && (
-            <p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2">
-              <span className="text-[20px]">{event.theme}</span>
-            </p>
-          )}
-
-          {(event.venue || event.venue_address) && (
-            <p className="text-white font-Cormorant-upright text-[14px] sm:text-base">
-              {event.venue && (
-                <span className="text-[18px] block">{event.venue}</span>
-              )}
-
-              {event.venue_address &&
-                event.venue_address.split("\n").filter(Boolean).map((line, li) => (
-                  <span key={li} className="block">
-                    {line}
-                  </span>
-                ))}
-            </p>
-          )}
-
-          {event.link && (
-            <a
-              href={event.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white underline md:text-[16px] text-[14px] mt-2 font-cormorant"
-            >
-              View Directions
-            </a>
-          )}
-
-        </div>
-      );
-    })}
-  </div>
-</div>
 
 
 
 
           </div>
 
-          <div className="flex justify-center md:mt-20 mt-10"><p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2">
-            <span className="text-[22px] md:text-[24px]">Note: Themes optional, vibes unmatched</span></p>
-          </div>
+          {/* <div className="flex justify-center md:mt-20 mt-10"><p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2">
+            <span className="text-[22px] md:text-[24px]" >Note: Themes optional, vibes unmatched</span></p>
+          </div> */}
 
           <div className="relative w-full mt-30 ">
             <img
@@ -601,11 +600,12 @@ export default function Home({
 
             <div className="absolute inset-0 flex items-center text-left lg:ml-0 3xl:ml-50 ml-4" id="couple-section">
               <div className="lg:pl-24 md:pl-14 pl-0">
-                <h1 className="lg:text-7xl md:text-5xl text-[26px] text-[#E1EF1E] font-parisienne lg:pb-10 md:pb-8 pb-4 3xl:pl-8">
+                <h1 className="lg:text-7xl md:text-5xl text-[26px] text-[#E1EF1E] font-parisienne lg:pb-10 md:pb-8 pb-4 3xl:pl-8" data-preview-field="thankyoutitle">
                   {data.thankyoutitle}
                 </h1>
 
-                <h2 className="3xl:text-[38px] lg:text-[34px] md:text-2xl text-[14px] text-[#ADACD7] font-garamond lg:leading-12 md:leading-10 leading-5 md:pr-90 pr-40 3xl:pr-220 lg:pr-150 text-center mb-20">
+                <h2 className="3xl:text-[38px] lg:text-[34px] md:text-2xl text-[14px] text-[#ADACD7] font-garamond lg:leading-12 md:leading-10 leading-5 
+                md:pr-90 pr-40 3xl:pr-220 lg:pr-150 text-center mb-20" data-preview-field="thankyoumessage">
                   {data.thankyoumessage}
                 </h2>
               </div>
@@ -646,7 +646,7 @@ export default function Home({
 
 
 
-  <div className="w-full relative">
+      <div className="w-full relative">
         <picture className="block w-full">
           <source
             media="(min-width: 768px)"
@@ -659,10 +659,10 @@ export default function Home({
             className="block w-full h-auto"
           />
         </picture>
-  <div className="absolute top-[25svh] md:top-[19svh] lg:top-[45svh] left-0 right-0 flex justify-center">
+        <div className="absolute top-[25svh] md:top-[19svh] lg:top-[45svh] left-0 right-0 flex justify-center">
           <img src={data?.Logo || assets.couple_logo} alt="logo" width={250} height={300} className="w-32 h-26 lg:w-40 lg:h-30" />
         </div>
-       
+
       </div>
 
 

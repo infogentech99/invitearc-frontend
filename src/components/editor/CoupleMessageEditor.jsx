@@ -9,6 +9,7 @@ export default function CoupleMessageEditor({
   handleCoupleMessageImageUpload,
   // handleReplaceCoupleMessageImage,
   removeCoupleMessageImage,
+  scrollToPreview,
 }) {
   const renderField = (field) => {
     const name = field.name || field.key || field;
@@ -47,6 +48,7 @@ export default function CoupleMessageEditor({
         <div
           key={name}
           className="space-y-3"
+          onClick={() => scrollToPreview(name)}
         >
           <div>
             <label className="block text-sm font-semibold text-slate-800">
@@ -114,6 +116,7 @@ export default function CoupleMessageEditor({
         <div
           key={name}
           className="space-y-2"
+          onClick={() => scrollToPreview(name)}
         >
           <div>
             <label className="block text-sm font-semibold text-slate-800 font-georgia">
@@ -182,6 +185,7 @@ export default function CoupleMessageEditor({
       <div
         key={name}
         className="space-y-2"
+        onClick={() => scrollToPreview(name)}
       >
         <div>
           <label className="block text-sm font-semibold text-slate-800 font-georgia">

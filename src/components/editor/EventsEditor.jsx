@@ -12,6 +12,7 @@ export default function EventsEditor({
   handleEventImageUpload,
   handleEditFromThumbnail,
   formatFieldLabel,
+   scrollToPreview,
 }) {
   return (
     <div className="space-y-4">
@@ -89,13 +90,7 @@ export default function EventsEditor({
                     className="hidden"
                   />
                 </label>
-                {/* {editorData.events[selectedEventIndex].imageFileName ? (
-                  <p className="text-xs text-slate-500">
-                    {editorData.events[selectedEventIndex].imageFileName}
-                  </p>
-                ) : editorData.events[selectedEventIndex].image ? (
-                  <p className="text-xs text-slate-500">Image selected</p>
-                ) : null} */}
+             
               </div>
             </div>
 
@@ -129,7 +124,11 @@ export default function EventsEditor({
                     fieldDef.type === "textarea" ||
                     (typeof value === "string" && value.length > 80);
                   return (
-                    <div key={fieldDef.name} className="space-y-2">
+                    <div key={fieldDef.name} className="space-y-2"
+                     onClick={() =>
+    scrollToPreview(`events.${selectedEventIndex}.${fieldDef.name}`)
+  }
+                    >
                       <label className="block text-sm font-semibold text-slate-800">
                         {formatFieldLabel(fieldDef.label, value)}
                       </label>
@@ -187,6 +186,7 @@ export default function EventsEditor({
               <div
                 key={index}
                 className="rounded-3xl border border-slate-200 bg-slate-50 p-4"
+                onClick={() => scrollToPreview(index)}
               >
                 <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
@@ -249,7 +249,10 @@ export default function EventsEditor({
                         fieldDef.type === "textarea" ||
                         (typeof value === "string" && value.length > 80);
                       return (
-                        <div key={fieldDef.name} className="space-y-2">
+                        <div key={fieldDef.name} className="space-y-2"
+                         onClick={() =>
+    scrollToPreview(`events.${index}.${fieldDef.name}`)
+  }>
                           <label className="block text-sm font-semibold text-slate-800">
                             {formatFieldLabel(fieldDef.label)}
                           </label>

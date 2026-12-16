@@ -44,6 +44,23 @@ export default function EditTemplatePage() {
       window.location.origin,
     );
   };
+  const scrollToPreviewField = (fieldName) => {
+    document.getElementById("preview-mode")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    const message =
+      typeof fieldName === "number" ||
+      (typeof fieldName === "string" && fieldName.startsWith("events."))
+        ? { type: "SCROLL_TO_EVENTS" }
+        : { type: "SCROLL_TO_PREVIEW_FIELD", fieldName };
+
+    iframeRef.current?.contentWindow?.postMessage(
+      message,
+      window.location.origin,
+    );
+  };
   const scrollToEvents = () => {
     iframeRef.current?.contentWindow?.postMessage(
       {
@@ -85,10 +102,6 @@ export default function EditTemplatePage() {
   const [editorData, setEditorData] = useState({});
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
-  const [teamEditProcessing, setTeamEditProcessing] = useState(false);
-  const [razorpayReady, setRazorpayReady] = useState(
-    () => typeof window !== "undefined" && Boolean(window.Razorpay),
-  );
   const [country, setCountry] = useState("IN");
   const [countryLoaded, setCountryLoaded] = useState(false);
   const [shareSaving, setShareSaving] = useState(false);
@@ -96,17 +109,6 @@ export default function EditTemplatePage() {
   const [isMusicUploading, setIsMusicUploading] = useState(false);
   const [sharePrefix, setSharePrefix] = useState("");
   const [baseUrl, setBaseUrl] = useState("");
-
-  useEffect(() => {
-    if (window.Razorpay) return;
-
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.async = true;
-    script.onload = () => setRazorpayReady(true);
-    script.onerror = () => toast.error("Unable to load payment checkout.");
-    document.body.appendChild(script);
-  }, []);
 
   useEffect(() => {
     const fetchCountry = async () => {
@@ -912,89 +914,12 @@ export default function EditTemplatePage() {
     }
   };
 
-  const upgradeToTeamEdit = async () => {
-    if (!clientTemplate || !razorpayReady || !window.Razorpay) {
-      toast.error("Payment checkout is not ready. Please try again.");
-      return;
-    }
-
-    setTeamEditProcessing(true);
-    try {
-      const response = await axios.post(
-        `${config.api.baseUrl}/api/client-templates/${templateId}/team-edit/create-order`,
-        { country },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-          withCredentials: true,
-        },
-      );
-      const orderData = response.data?.data;
-      if (!orderData) {
-        throw new Error("Unable to create the Team Edit payment.");
-      }
-
-      const razorpay = new window.Razorpay({
-        key: orderData.key,
-        amount: orderData.amount,
-        currency: orderData.currency,
-        order_id: orderData.orderId,
-        name: "InviteArc",
-        description: `${clientTemplate.templateId?.title || "Invitation"} - Team Edit`,
-        handler: async (paymentResponse) => {
-          try {
-            const verificationResponse = await axios.post(
-              `${config.api.baseUrl}/api/client-templates/verify-payment`,
-              {
-                razorpayOrderId: paymentResponse.razorpay_order_id,
-                razorpayPaymentId: paymentResponse.razorpay_payment_id,
-                razorpaySignature: paymentResponse.razorpay_signature,
-              },
-              {
-                headers: {
-                  Authorization: `Bearer ${token}`,
-                },
-                withCredentials: true,
-              },
-            );
-            setClientTemplate(verificationResponse.data.data);
-            toast.success("Team Edit upgrade purchased successfully.");
-          } catch (error) {
-            console.error("Team Edit payment verification failed:", error);
-            toast.error(
-              error.response?.data?.message ||
-                "Payment received, but verification failed. Please contact support.",
-            );
-          } finally {
-            setTeamEditProcessing(false);
-          }
-        },
-        modal: {
-          ondismiss: () => setTeamEditProcessing(false),
-        },
-        theme: {
-          color: "#861E1D",
-        },
-      });
-
-      razorpay.on("payment.failed", (paymentFailure) => {
-        console.error("Team Edit payment failed:", paymentFailure.error);
-        toast.error(
-          paymentFailure.error?.description || "Team Edit payment failed.",
-        );
-        setTeamEditProcessing(false);
-      });
-      razorpay.open();
-    } catch (error) {
-      console.error("Unable to start Team Edit checkout:", error);
-      toast.error(
-        error.response?.data?.message ||
-          error.message ||
-          "Unable to initiate Team Edit payment.",
-      );
-      setTeamEditProcessing(false);
-    }
+  const upgradeToTeamEdit = () => {
+    const url =
+      country === "IN"
+        ? "https://wa.me/919910130963"
+        : "https://calendar.app.google/npDjJTLU9kriV6us8";
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const [activeTab, setActiveTab] = useState("details");
@@ -1062,24 +987,19 @@ export default function EditTemplatePage() {
                       <LuUsers className="h-6 w-6" />
                     </span>
                     <span className="text-sm font-semibold text-[#861E1D] sm:text-base">
-                          Upgrade Plan – Team Edit – Just{" "}
-                          {country === "IN" ? "₹999" : "$45"}{" "}
-                      <span className="font-normal">(One-time)</span>
+                          Upgrade Plan – Team Edit –  (One-time)
+                          {/* Just{" "}
+                          {country === "IN" ? "₹999" : "$45"}{" "} */}
+                      {/* <span className="font-normal">(One-time)</span> */}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={upgradeToTeamEdit}
-                    disabled={
-                      teamEditProcessing || !razorpayReady || !countryLoaded
-                    }
+                    disabled={!countryLoaded}
                     className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#861E1D] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6f191c] disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    {teamEditProcessing
-                      ? "Processing..."
-                      : !countryLoaded
-                        ? "Loading..."
-                        : "⚡ Upgrade Now"}
+                    {!countryLoaded ? "Loading..." : "⚡ Upgrade Now"}
                   </button>
                 </div>
               )}
@@ -1311,6 +1231,7 @@ export default function EditTemplatePage() {
                               getFieldIcon={getFieldIcon}
                               handleLogoUpload={handleLogoUpload}
                               defaultLogo={defaultLogo}
+                              scrollToPreview={scrollToPreviewField}
                             />
                           );
                         }
@@ -1388,6 +1309,7 @@ export default function EditTemplatePage() {
                       getFieldIcon={getFieldIcon}
                       handleLogoUpload={handleLogoUpload}
                       defaultLogo={defaultLogo}
+                      scrollToPreview={scrollToPreviewField}
                     />
                   )}
 
@@ -1404,6 +1326,7 @@ export default function EditTemplatePage() {
                       handleEventImageUpload={handleEventImageUpload}
                       handleEditFromThumbnail={handleEditFromThumbnail}
                       formatFieldLabel={formatFieldLabel}
+                      scrollToPreview={scrollToPreviewField}
                     />
                   )}
 
@@ -1418,6 +1341,7 @@ export default function EditTemplatePage() {
                         handleCoupleMessageImageUpload
                       }
                       removeCoupleMessageImage={removeCoupleMessageImage}
+                      scrollToPreview={scrollToPreviewField}
                     />
                   )}
                 </div>

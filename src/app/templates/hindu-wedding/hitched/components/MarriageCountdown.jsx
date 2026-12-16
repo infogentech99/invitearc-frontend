@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { assets } from "../assets";
 
 export default function MarriageCountdown({ data }) {
-  const [coupleBg, setCoupleBg] = useState(assets.couple_bg);
+  // const [coupleBg, setCoupleBg] = useState(assets.couple_bg);
   const targetDate = data?.marriageCountdownDate || "2026-12-21";
   const TARGET_DATE = new Date(targetDate).getTime();
   const [timeLeft, setTimeLeft] = useState({
@@ -35,25 +35,25 @@ export default function MarriageCountdown({ data }) {
     return () => clearInterval(interval);
   }, [targetDate]);
 
-  useEffect(() => {
-    const updateBg = () => {
-      if (window.innerWidth >= 1536) {
-        // Desktop Large
-        setCoupleBg(assets.countdown_desktop_bg);
-      } else if (window.innerWidth >= 768) {
-        // Tablet/Desktop
-        setCoupleBg(assets.countdown_desktop_bg);
-      } else {
-        // Mobile
-        setCoupleBg(assets.countdown_mobile_bg);
-      }
-    };
+  // useEffect(() => {
+  //   const updateBg = () => {
+  //     if (window.innerWidth >= 1536) {
+  //       // Desktop Large
+  //       setCoupleBg(assets.countdown_desktop_bg);
+  //     } else if (window.innerWidth >= 768) {
+  //       // Tablet/Desktop
+  //       setCoupleBg(assets.countdown_desktop_bg);
+  //     } else {
+  //       // Mobile
+  //       setCoupleBg(assets.countdown_mobile_bg);
+  //     }
+  //   };
 
-    updateBg();
-    window.addEventListener("resize", updateBg);
+  //   updateBg();
+  //   window.addEventListener("resize", updateBg);
 
-    return () => window.removeEventListener("resize", updateBg);
-  }, []);
+  //   return () => window.removeEventListener("resize", updateBg);
+  // }, []);
 
   const title = data?.marriageCountdownTitle || "The Journey Begins";
   const description =
@@ -85,20 +85,25 @@ export default function MarriageCountdown({ data }) {
   return (
     <>
       <div
-        className="bg-cover bg-no-repeat pb-12 md:pb-50 3xl:pb-40"
-        style={{
-          backgroundImage: `url(${coupleBg})`,
+        className="bg-cover bg-no-repeat lg:pt-42 pt-12"
+        id="countdown-section"
+        // style={{
+        //   backgroundImage: `url(${coupleBg})`,
+        // }}
+         style={{
+          backgroundImage: `url(${assets.couple_bg})`,
         }}
       >
-        <div className="min-h-220 lg:min-h-375 pt-15 md:pt-0">
-          <h2
-            className="lg:text-[60px] text-4xl text-center text-[#FFF5B9] lg:pt-42 pt-12 font-parisienne"
-            id="countdown-section"
+        {/* <div 
+        className="md:min-h-220 lg:min-h-375 pt-15 md:pt-0"
+         >  */}
+          <p
+            className="lg:text-[60px] text-4xl text-center text-[#FFF5B9]  mb-8 font-parisienne"
           >
             {title}
-          </h2>
+          </p>
 
-          <p className="lg:text-[22px] text-[20px] text-[#FFF5B9] mt-8 text-center lg:px-100 md:px-25 px-10 font-garamond">
+          <p className="lg:text-[22px] text-[20px] text-[#FFF5B9] text-center lg:px-100 md:px-25 px-10 font-garamond">
             {description}
           </p>
           <h2 className="lg:text-[50px] text-4xl text-center text-[#FFF5B9] font-garamond mt-8">
@@ -107,7 +112,7 @@ export default function MarriageCountdown({ data }) {
           </h2>
 
           <div
-            className="flex flex-col justify-center items-center 3xl:mt-0 lg:ml-140 ml-34 md:ml-50 lg:mt-40 md:mt-30 mt-40"
+            className="flex flex-col justify-center items-center 3xl:mt-0 lg:ml-140 ml-34 md:ml-50 lg:mt-40 md:mt-30 mt-40 md:-mb-25"
             id="rsvp-section"
           >
             {rsvpMode === "form" ? (
@@ -156,7 +161,13 @@ export default function MarriageCountdown({ data }) {
               </div>
             )}
           </div>
-        </div>
+
+          <img
+                    src={assets.countdown_bottom}
+                    alt="car"
+                    className="w-full"
+                  />
+        {/* </div> */}
       </div>
     </>
   );

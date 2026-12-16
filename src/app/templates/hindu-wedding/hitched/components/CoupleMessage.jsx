@@ -33,14 +33,17 @@ export default function CoupleMessage({ data }) {
   const thingsToKnowDescription =
     data?.coupleMessageThingsToKnowDescription ||
     "To help you feel at ease and enjoy every moment of the celebrations, we’ve gathered a few thoughtful details we’d love for you to know before the big day.";
+  const weatherImage = data?.coupleMessageWeatherImage || assets.weather;
   const locationTitle = data?.coupleMessageLocationTitle || "Location";
   const locationDetails =
     data?.coupleMessageLocationDetails ||
     "The Central Park Hotel\nBund Garden Road,\nAgarkar Nagar, Pune,\nMaharashtra, 411001";
+  const locationImage = data?.coupleMessageLocationImage || assets.location;
   const weatherTitle = data?.coupleMessageWeatherTitle || "Weather";
   const weatherDetails =
     data?.coupleMessageWeatherDetails ||
     "Clouds may drop by uninvited, but so will great vibes and better dance moves. A little rain never stopped a good celebration anyway.";
+  const parkingImage = data?.coupleMessageParkingImage || assets.car;
   const parkingTitle = data?.coupleMessageParkingTitle || "Parking";
   const parkingDetails =
     data?.coupleMessageParkingDetails ||
@@ -78,13 +81,13 @@ export default function CoupleMessage({ data }) {
         }}
       >
         <div className="lg:h-520 md:h-440 h-530 pt-2 flex flex-col  items-center">
-          <h1 className="lg:text-[60px] md:text-3xl text-[32px] text-center text-[#FFF5B9] lg:pt-36 pt-12 font-garamond px-6 leading-12">
+          <h1 className="lg:text-[60px] md:text-3xl text-[32px] text-center text-[#FFF5B9] lg:pt-36 pt-12 font-garamond px-6 leading-12" data-preview-field="coupleMessageTitle">
             {coupleTitle}
           </h1>
-          <h2 className="lg:text-[100px] text-[60px]  text-center text-[#FFF5B9] lg:px-60 font-parisienne px-6 lg:mt-28 mt-12 font-Cormorant-upright lg:leading-8 md:leading-8 leading-6">
+          <h2 className="lg:text-[100px] text-[60px]  text-center text-[#FFF5B9] lg:px-60 font-parisienne px-6 lg:mt-28 mt-12 font-Cormorant-upright lg:leading-8 md:leading-8 leading-6" data-preview-field="coupleMessageDescription">
             {coupleDescription}
           </h2>
-          <div className="w-full lg:w-3/4 md:mt-32 mt-12">
+          <div className="w-full lg:w-3/4 md:mt-32 mt-12" data-preview-field="coupleMessageCarouselImages">
             <Swiper
               effect={"coverflow"}
               centeredSlides={true}
@@ -132,44 +135,44 @@ export default function CoupleMessage({ data }) {
             </Swiper>
           </div>
 
-          <h1 className=" lg:text-[100px] text-[60px] md:text-7xl text-center text-[#FFF5B9] lg:pt-32 pt-12 font-parisienne ">
+          <h1 className=" lg:text-[100px] text-[60px] md:text-7xl text-center text-[#FFF5B9] lg:pt-32 pt-12 font-parisienne " data-preview-field="coupleMessageThingsToKnowTitle">
             {thingsToKnowTitle}
           </h1>
 
           <div className="flex justify-center mt-10 md:pb-12 pb-16 lg:px-50">
             <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 lg:gap-4 gap-10 sm:gap-16 md:mt-15">
               
-              <div className="flex flex-col items-center justify-center text-center 3xl:w-80">
+              <div className="flex flex-col items-center justify-center text-center 3xl:w-80" data-preview-field="coupleMessageWeatherImage">
                 {data?.coupleMessageWeatherImage !== "" && (
                   <img
-                    src={data?.coupleMessageWeatherImage || assets.weather}
+                    src={weatherImage}
                     alt="weather"
                     className="lg:h-20 lg:w-24 h-26 w-32 "
                   />
                 )}
-                <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond">
+                <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond" data-preview-field="coupleMessageWeatherTitle">
                   {weatherTitle}
                 </h2>
-                <p className="md:text-[18px] text-[14px] text-[#FFF5B9] mt-1 font-cormorant md:leading-5">
+                <p className="md:text-[18px] text-[14px] text-[#FFF5B9] mt-1 font-cormorant md:leading-5" data-preview-field="coupleMessageWeatherDetails">
                   {weatherDetails}
                 </p>
               </div>
 
-              <div className="flex flex-col items-center justify-center text-center ">
+              <div className="flex flex-col items-center justify-center text-center " data-preview-field="coupleMessageLocationImage">
                 {data?.coupleMessageLocationImage !== "" && (
                   <img
-                    src={data?.coupleMessageLocationImage || assets.location}
+                    src={locationImage}
                     alt="car"
                     className="lg:h-20 lg:w-24 h-26 w-32 "
                   />
                 )}
-                <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond">
+                <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond" data-preview-field="coupleMessageLocationTitle">
                   {locationTitle}
                 </h2>
                 <span className="md:text-[20px] text-[16px] md:leading-5 text-[#FFF5B9] mt-1 font-cormorant">
                   {locationDetails.split("\n")[0]}
                 </span>
-                <p className="md:text-[18px] text-[14px] md:leading-5 text-[#FFF5B9] mt-1 font-cormorant">
+                <p className="md:text-[18px] text-[14px] md:leading-5 text-[#FFF5B9] mt-1 font-cormorant" data-preview-field="coupleMessageLocationDetails">
                   {locationDetails
                     .split("\n")
                     .slice(1)
@@ -184,24 +187,24 @@ export default function CoupleMessage({ data }) {
               </div>
 
 
-              <div className="flex flex-col items-center justify-center text-center 3xl:w-80">
+              <div className="flex flex-col items-center justify-center text-center 3xl:w-80" data-preview-field="coupleMessageParkingImage">
                 {data?.coupleMessageParkingImage !== "" && (
                   <img
-                    src={data?.coupleMessageParkingImage || assets.car}
+                    src={parkingImage}
                     alt="car"
                     className="lg:h-20 lg:w-24 h-26 w-32 "
                   />
                 )}
-                <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond">
+                <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond" data-preview-field="coupleMessageParkingTitle">
                   {parkingTitle}
                 </h2>
-                <p className="md:text-[18px] text-[14px] md:leading-5 text-[#FFF5B9] mt-1 font-cormorant">
+                <p className="md:text-[18px] text-[14px] md:leading-5 text-[#FFF5B9] mt-1 font-cormorant" data-preview-field="coupleMessageParkingDetails">
                   {parkingDetails}
                 </p>
               </div>
             </div>
           </div>
-          <h2 className="lg:text-[30px] text-[18px] text-center text-[#FFF5B9] lg:px-60 px-6  mb-12 font-cormorant">
+          <h2 className="lg:text-[30px] text-[18px] text-center text-[#FFF5B9] lg:px-60 px-6  mb-12 font-cormorant" data-preview-field="coupleMessageThingsToKnowDescription">
             {thingsToKnowDescription}
           </h2>   
         </div>

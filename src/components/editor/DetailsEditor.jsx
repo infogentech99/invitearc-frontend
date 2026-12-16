@@ -8,6 +8,7 @@ export default function DetailsEditor({
   getFieldIcon,
   handleLogoUpload,
   defaultLogo,
+  scrollToPreview,
 }) {
   return (
     <div className="space-y-1">
@@ -38,7 +39,10 @@ export default function DetailsEditor({
 
           if (type === "logo") {
             return (
-              <div key={name} className="space-y-4 py-2 flex gap-4">
+              <div
+                key={name}
+                className="space-y-4 py-2 flex gap-4"
+              >
                 <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F7EAEA] text-[#861E1D] text-lg">
               <IoCloudUploadOutline />
 
@@ -83,7 +87,11 @@ export default function DetailsEditor({
           }
 
           return (
-            <div key={name} className="space-y-4 py-2 flex gap-4">
+            <div
+              key={name}
+              className="space-y-4 py-2 flex gap-4"
+              onClick={() => scrollToPreview(name)}
+            >
               <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F7EAEA] text-[#861E1D] text-lg">
                 {getFieldIcon(name)}
               </div>

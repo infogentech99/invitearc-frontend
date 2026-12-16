@@ -89,6 +89,20 @@ useEffect(() => {
       });
     }
 
+    if (event.data?.type === "SCROLL_TO_PREVIEW_FIELD") {
+      const fieldName = event.data.fieldName;
+      if (typeof fieldName !== "string") return;
+
+      const element = Array.from(
+        document.querySelectorAll("[data-preview-field]"),
+      ).find((field) => field.dataset.previewField === fieldName);
+
+      element?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+
 // for event tab
 if (event.data?.type === "SCROLL_TO_EVENTS") {
       const element = document.getElementById("events-section");
