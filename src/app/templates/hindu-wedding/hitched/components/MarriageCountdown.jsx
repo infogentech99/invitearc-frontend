@@ -76,6 +76,9 @@ export default function MarriageCountdown({ data }) {
     data?.customData?.rsvpSectionHeading ||
     "Awaiting the Pleasure of Your Company";
   const rsvpButtonText =
+    (rsvpMode === "form"
+      ? data?.rsvpFormButtonText || data?.customData?.rsvpFormButtonText
+      : data?.rsvpWhatsappButtonText || data?.customData?.rsvpWhatsappButtonText) ||
     data?.rsvpButtonText ||
     data?.customData?.rsvpButtonText ||
     (rsvpMode === "form" ? "Fill RSVP Form" : "Share your RSVP");
@@ -87,86 +90,75 @@ export default function MarriageCountdown({ data }) {
       <div
         className="bg-cover bg-no-repeat lg:pt-42 pt-12"
         id="countdown-section"
-        // style={{
-        //   backgroundImage: `url(${coupleBg})`,
-        // }}
-         style={{
+       
+        style={{
           backgroundImage: `url(${assets.couple_bg})`,
         }}
       >
-        {/* <div 
-        className="md:min-h-220 lg:min-h-375 pt-15 md:pt-0"
-         >  */}
-          <p
-            className="lg:text-[60px] text-4xl text-center text-[#FFF5B9]  mb-8 font-parisienne"
-          >
-            {title}
-          </p>
+       
+        <p className="lg:text-[60px] text-4xl text-center text-[#FFF5B9]  mb-8 font-parisienne">
+          {title}
+        </p>
 
-          <p className="lg:text-[22px] text-[20px] text-[#FFF5B9] text-center lg:px-100 md:px-25 px-10 font-garamond">
-            {description}
-          </p>
-          <h2 className="lg:text-[50px] text-4xl text-center text-[#FFF5B9] font-garamond mt-8">
-          
-            {timeLeft.days}D {timeLeft.hours}H {timeLeft.minutes}M
-          </h2>
+        <p className="lg:text-[22px] text-[20px] text-[#FFF5B9] text-center lg:px-100 md:px-25 px-10 font-garamond">
+          {description}
+        </p>
+        <h2 className="lg:text-[50px] text-4xl text-center text-[#FFF5B9] font-garamond mt-8">
+          {timeLeft.days}D {timeLeft.hours}H {timeLeft.minutes}M
+        </h2>
 
-          <div
-            className="flex flex-col justify-center items-center 3xl:mt-0 lg:ml-140 ml-34 md:ml-50 lg:mt-40 md:mt-30 mt-40 md:-mb-25"
-            id="rsvp-section"
-          >
-            {rsvpMode === "form" ? (
-              <div className="w-full max-w-xl rounded-3xl px-1 py-4 md:mt-4 flex flex-col items-center text-center">
-                <h3 className="lg:text-6xl text-[32px] md:text-[30px] text-[#FFF5B9] lg:pt-63 pt-1 font-Cormorant-upright md:leading-12 leading-8">
+        <div
+          className="flex flex-col justify-center items-center 3xl:mt-0 lg:ml-140 ml-34 md:ml-50 lg:mt-40 md:mt-30 mt-40 md:-mb-25"
+          id="rsvp-section"
+        >
+          {rsvpMode === "form" ? (
+            <div className="w-full max-w-xl rounded-3xl px-1 py-4 md:mt-4 flex flex-col items-center text-center">
+              <h3 className="lg:text-6xl text-[32px] md:text-[30px] text-[#FFF5B9] lg:pt-63 pt-1 font-Cormorant-upright md:leading-12 leading-8">
+                {rsvpSectionHeading}
+              </h3>
+              <a
+                href={rsvpGoogleFormLink || "#"}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4"
+              >
+                <button
+                  type="button"
+                  className="rounded-xl bg-[#FFF5B9] md:px-8 py-1 px-4 text-[16px] md:text-[20px] font-bold text-[#861E1D] font-Cormorant-upright cursor-pointer"
+                >
+                  {rsvpButtonText}
+                </button>
+              </a>
+            </div>
+          ) : (
+            <div className="flex justify-center items-center mt-4">
+              <div className="flex flex-col items-center text-center">
+                <h3 className="lg:text-6xl text-[32px] md:text-[40px] text-[#FFF5B9] lg:pt-63 pt-1 font-Cormorant-upright md:leading-12 leading-8">
                   {rsvpSectionHeading}
                 </h3>
+
                 <a
-                  href={rsvpGoogleFormLink || "#"}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4"
+                  className="mt-3 flex items-center justify-center gap-1 cursor-pointer"
                 >
-                  <button
-                    type="button"
-                    className="rounded-xl bg-[#FFF5B9] md:px-8 py-1 px-4 text-[16px] md:text-[20px] font-bold text-[#861E1D] font-Cormorant-upright cursor-pointer"
-                  >
+                  <img
+                    src={assets.whatsapp}
+                    alt="WhatsApp"
+                    className="lg:h-10 lg:w-10 h-6 w-6"
+                  />
+
+                  <button className="rounded-full md:px-4 py-2 px-1 text-[20px] md:text-[30px] font-semibold text-[#FFF5B9] cursor-pointer font-Cormorant-upright">
                     {rsvpButtonText}
                   </button>
                 </a>
               </div>
-            ) : (
-              <div className="flex justify-center items-center mt-4">
-                <div className="flex flex-col items-center text-center">
-                  <h3 className="lg:text-6xl text-[32px] md:text-[40px] text-[#FFF5B9] lg:pt-63 pt-1 font-Cormorant-upright md:leading-12 leading-8">
-                    {rsvpSectionHeading}
-                  </h3>
+            </div>
+          )}
+        </div>
 
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-3 flex items-center justify-center gap-1 cursor-pointer"
-                  >
-                    <img
-                      src={assets.whatsapp}
-                      alt="WhatsApp"
-                      className="lg:h-10 lg:w-10 h-6 w-6"
-                    />
-
-                    <button className="rounded-full md:px-4 py-2 px-1 text-[20px] md:text-[30px] font-semibold text-[#FFF5B9] cursor-pointer font-Cormorant-upright">
-                      {rsvpButtonText}
-                    </button>
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <img
-                    src={assets.countdown_bottom}
-                    alt="car"
-                    className="w-full"
-                  />
+        <img src={assets.countdown_bottom} alt="car" className="w-full" />
         {/* </div> */}
       </div>
     </>

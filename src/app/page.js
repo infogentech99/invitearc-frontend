@@ -72,7 +72,7 @@ export default function Home() {
           className="mx-auto max-w-375 px-6 py-20 sm:px-10 lg:px-12"
         >
           <div className="flex flex-col gap-4  md:items-center md:justify-between">
-            <h2 className="mt-3 text-[28px] font-bold  md:text-[40px] font-georgia text-[#861E1D] text-center md:leading-none leading-9">
+            <h2 className="md:mt-3 text-[28px] font-bold  md:text-[40px] font-georgia text-[#861E1D] text-center md:leading-none leading-9">
               Explore Our InviteArc Invitation Templates
             </h2>
             <p className=" md:text-[18px] text-[16px] leading-6 text-slate-600 text-center font-poppins">
