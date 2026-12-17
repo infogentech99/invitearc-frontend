@@ -1,12 +1,13 @@
 "use client";
 
 export default function CountdownEditor({
-  editorData = {},
+  editorData = {}, 
   updateCoupleMessageField,
+  scrollToPreview,
 }) {
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
+      <div className="space-y-2" onClick={() => scrollToPreview("title")}>
         <label className="block text-sm font-semibold text-slate-800 font-georgia">
           Marriage Countdown title
         </label>
@@ -23,7 +24,7 @@ export default function CountdownEditor({
       </div>
 
 
-      <div className="space-y-2">
+      <div className="space-y-2" onClick={() => scrollToPreview("timer")}>
         <label className="block text-sm font-semibold text-slate-800 font-georgia">
           Marriage Countdown target date
         </label>
@@ -40,7 +41,7 @@ export default function CountdownEditor({
         />
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-2" onClick={() => scrollToPreview("description")}>
         <label className="block text-sm font-semibold text-slate-800 font-georgia">
           Marriage Countdown description
         </label>

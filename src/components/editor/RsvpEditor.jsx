@@ -8,6 +8,7 @@ export default function RsvpEditor({
   templateRsvpFields = [],
   updateField,
   formatFieldLabel,
+  scrollToPreview,
 }) {
   const selectedMode = editorData.rsvpMode || "whatsapp";
   return (
@@ -56,7 +57,7 @@ export default function RsvpEditor({
         </div>
       </div>
 
-      <div>
+      <div onClick={() => scrollToPreview("rsvpSectionHeading")}>
         <label className="block text-sm font-semibold text-slate-800 font-georgia">
           Section heading
         </label>
@@ -68,20 +69,11 @@ export default function RsvpEditor({
         />
       </div>
 
-      {/* <div>
-        <label className="block text-sm font-semibold text-slate-800 font-georgia">Subtext</label>
-        <textarea
-          value={editorData.rsvpSubtext || ""}
-          onChange={(e) => updateField("rsvpSubtext", e.target.value)}
-          placeholder="Short message shown above the button"
-          rows={4}
-          className="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900"
-        />
-      </div> */}
+    
 
       {selectedMode === "whatsapp" && (
         <>
-          <div>
+          <div onClick={() => scrollToPreview("rsvpButtonText")}>
             <label className="block text-sm font-semibold text-slate-800 font-georgia">
               {formatFieldLabel("WhatsApp RSVP number")}
             </label>
@@ -95,7 +87,7 @@ export default function RsvpEditor({
             />
           </div>
 
-          <div>
+          <div onClick={() => scrollToPreview("rsvpButtonText")}>
             <label className="block text-sm font-semibold text-slate-800 font-georgia">
               WhatsApp Button Text
             </label>
@@ -111,7 +103,7 @@ export default function RsvpEditor({
 
       {selectedMode === "form" && (
         <>
-          <div>
+          <div onClick={() => scrollToPreview("rsvpButtonText")}>
             <label className="block text-sm font-semibold text-slate-800 font-georgia">
               Google form link
             </label>
@@ -125,7 +117,7 @@ export default function RsvpEditor({
             />
           </div>
 
-          <div>
+          <div onClick={() => scrollToPreview("rsvpButtonText")}>
             <label className="block text-sm font-semibold text-slate-800 font-georgia">
               Form Button Text
             </label>

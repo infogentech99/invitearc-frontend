@@ -1178,6 +1178,7 @@ export default function EditTemplatePage() {
                         templateRsvpFields={templateRsvpFields}
                         updateField={updateField}
                         formatFieldLabel={formatFieldLabel}
+                        scrollToPreview={scrollToPreviewField}
                       />
                     )}
 
@@ -1185,6 +1186,7 @@ export default function EditTemplatePage() {
                       <CountdownEditor
                         editorData={editorData}
                         updateCoupleMessageField={updateCoupleMessageField}
+                         scrollToPreview={scrollToPreviewField}
                         // templateCountdownFields={templateCountdownFields}
                       />
                     )}

@@ -12,7 +12,7 @@ export default function EventsEditor({
   handleEventImageUpload,
   handleEditFromThumbnail,
   formatFieldLabel,
-   scrollToPreview,
+  scrollToPreview,
 }) {
   return (
     <div className="space-y-4">
@@ -90,7 +90,6 @@ export default function EventsEditor({
                     className="hidden"
                   />
                 </label>
-             
               </div>
             </div>
 
@@ -124,10 +123,14 @@ export default function EventsEditor({
                     fieldDef.type === "textarea" ||
                     (typeof value === "string" && value.length > 80);
                   return (
-                    <div key={fieldDef.name} className="space-y-2"
-                     onClick={() =>
-    scrollToPreview(`events.${selectedEventIndex}.${fieldDef.name}`)
-  }
+                    <div
+                      key={fieldDef.name}
+                      className="space-y-2"
+                      onClick={() =>
+                        scrollToPreview(
+                          `events.${selectedEventIndex}.${fieldDef.name}`,
+                        )
+                      }
                     >
                       <label className="block text-sm font-semibold text-slate-800">
                         {formatFieldLabel(fieldDef.label, value)}
@@ -249,10 +252,13 @@ export default function EventsEditor({
                         fieldDef.type === "textarea" ||
                         (typeof value === "string" && value.length > 80);
                       return (
-                        <div key={fieldDef.name} className="space-y-2"
-                         onClick={() =>
-    scrollToPreview(`events.${index}.${fieldDef.name}`)
-  }>
+                        <div
+                          key={fieldDef.name}
+                          className="space-y-2"
+                          onClick={() =>
+                            scrollToPreview(`events.${index}.${fieldDef.name}`)
+                          }
+                        >
                           <label className="block text-sm font-semibold text-slate-800">
                             {formatFieldLabel(fieldDef.label)}
                           </label>
