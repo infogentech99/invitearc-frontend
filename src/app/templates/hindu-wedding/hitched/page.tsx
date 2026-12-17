@@ -112,7 +112,7 @@ const initialData = {
 
   ],
 
-  religiousSign: "",
+  religiousSign: assets.ganesh,
 };
 
 export default function Home({
@@ -200,7 +200,7 @@ export default function Home({
 
   const startMusic = async () => {
     const audio = audioRef.current;
-    if (!audio || started) return;
+    if (!audio || started || data?.showMusic === false) return;
 
     try {
       audio.volume = 0.3;
@@ -212,9 +212,9 @@ export default function Home({
 
   const toggleMusic = async () => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || data?.showMusic === false) return;
 
-    if (playing) {
+    if (!audio.paused) {
       audio.pause();
       setPlaying(false);
     } else {
@@ -224,6 +224,14 @@ export default function Home({
       } catch { }
     }
   };
+
+  useEffect(() => {
+    if (data?.showMusic === false) {
+      audioRef.current?.pause();
+      setStarted(false);
+      setPlaying(false);
+    }
+  }, [data?.showMusic]);
 
   // First user interaction (mobile + desktop)
   useEffect(() => {
@@ -261,6 +269,7 @@ export default function Home({
 
     <div>
 
+      {data?.showMusic !== false && (
       <button
         onClick={() => {
           started ? toggleMusic() : startMusic();
@@ -269,8 +278,16 @@ export default function Home({
       >
         {playing ? "⏸" : "▶"}
       </button>
+      )}
 
-      <audio key={backgroundMusicUrl} ref={audioRef} src={backgroundMusicUrl} loop preload="auto" playsInline />
+      <audio
+        key={backgroundMusicUrl}
+        ref={audioRef}
+        src={backgroundMusicUrl}
+        loop
+        preload={data?.showMusic === false ? "none" : "auto"}
+        playsInline
+      />
       <div
         className="bg-cover bg-top bg-no-repeat min-h-screen w-full relative overflow-hidden"
         style={{
@@ -379,10 +396,15 @@ export default function Home({
               {data.religiousMantra}
             </h2>
 
-            <img
-              src={data?.religiousSign || assets.ganesh}
-              alt="idol" width={100} height={100}
-              className="md:w-40 w-28 h-auto" />
+            {data?.religiousSign !== null && (
+              <img
+                src={data?.religiousSign || assets.ganesh}
+                alt="idol"
+                width={100}
+                height={100}
+                className="md:w-40 w-28 h-auto"
+              />
+            )}
 
             <h2 className="text-white lg:text-[30px] md:text-2xl text-[20px] font-Cormorant-upright" data-preview-field="blessingMessage">
               {data.blessingMessage}
@@ -433,60 +455,6 @@ export default function Home({
           </div>
 
           <div className="flex justify-center mt-20 flex-wrap lg:px-0 md:px-10 px-12" id="events-section" >
-
-            {/* <div
-              className={`grid gap-16 lg:gap-26 lg:px-18 3xl:px-0 ${data?.events?.length === 1
-                ? "grid-cols-1 justify-items-center"
-                : data?.events?.length === 2
-                  ? "grid-cols-2 justify-items-center"
-                  : "grid-cols-1 sm:grid-cols-3" 
-                }`}
-            >
-              {(data?.events || []).map((event, i) => (
-                <div key={i} className="flex flex-col items-center text-center">
-                  {event.image && (
-                    <div className="mb-4 w-full rounded-3xl ">
-                      <img
-                        src={event.image}
-                        alt={event.title_ceremony ? `${event.title_ceremony} image` : `Event ${i + 1} image`}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  )}
-                  <h2 className="text-white font-Cormorant-upright lg:text-[45px] md:text-2xl text-[37px] mt-4 font-bold">
-                    {event.title_ceremony}
-                  </h2>
-
-
-                  <p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2">
-                    <span className="text-[22px]">{event.date}</span>  <br />
-                    <span className="text-[22px]">{event.time}</span>
-                  </p>
-                  <p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2">
-                    <span className="text-[20px]">{event.theme}</span>
-                  </p>
-
-                  <p className="text-white font-Cormorant-upright text-[14px] sm:text-base">
-                    <span className="text-[18px]">{event.venue}</span> <br />
-                   {(event.venue_address || "").split("\n").map((line, li) => (
-                      <span key={li}>
-                        {line}
-                        <br />
-                      </span>
-                    ))}
-                  </p>
-
-                  <a
-                    href={event.link}
-                    className="text-white underline md:text-sm md:text-[16px] text-[14px] mt-2 font-cormorant"
-                    target="_blank"
-                  >
-                    View Directions
-                  </a>
-                </div>
-              ))}
-
-            </div> */}
 
 
 
@@ -586,9 +554,7 @@ export default function Home({
 
           </div>
 
-          {/* <div className="flex justify-center md:mt-20 mt-10"><p className="text-white font-Cormorant-upright text-[14px] sm:text-base mt-2">
-            <span className="text-[22px] md:text-[24px]" >Note: Themes optional, vibes unmatched</span></p>
-          </div> */}
+
 
           <div className="relative w-full mt-30 ">
             <img
@@ -614,38 +580,11 @@ export default function Home({
         </div>
       </div>
 
-      <CoupleMessage data={data} />
-
-      {/* <div 
-        className="hidden md:block w-screen min-w-full max-w-none bg-[length:100%_100%] bg-no-repeat bg-top"
-        style={{ backgroundImage: `url(${assets.moon})` }}
-      >
-        <div className="flex justify-center md:h-195 lg:h-237.5 xl:h-272 2xl:h-325 3xl:h-[1600px] md:pt-48 lg:pt-72 3xl:pt-96">
-
-          <img
-            src={data?.Logo || assets.couple_logo}
-            alt="logo"
-            width={250}
-            height={300}
-            className=" w-34 h-30 top-40 md:w-34 md:h-30 md:top-42 lg:w-50 lg:h-44 lg:top-86"
-          />
-        </div>
-      </div>
-
-      <div className="md:hidden relative flex items-start justify-center">
-
-        <img
-          src={assets.moon_mobile2}
-          alt="background"
-          className="w-full h-full object-contain"
-        />
-        <div className="absolute top-[25svh] left-0 right-0 flex justify-center">
-          <img src={data?.Logo || assets.couple_logo} alt="logo" width={250} height={300} className=" w-32 h-26 top-4" />
-        </div>
-      </div> */}
+      {data?.showCoupleMessageSection !== false && <CoupleMessage data={data} />}
 
 
 
+      {data?.showInvitationMonogram !== false && (
       <div className="w-full relative">
         <picture className="block w-full">
           <source
@@ -662,13 +601,15 @@ export default function Home({
         <div className="absolute top-[25svh] md:top-[19svh] lg:top-[45svh] left-0 right-0 flex justify-center">
           <img src={data?.Logo || assets.couple_logo} alt="logo" width={250} height={300} className="w-32 h-26 lg:w-40 lg:h-30" />
         </div>
-
       </div>
+      )}
 
 
 
 
-      <MarriageCountdown data={data} />
+      {data?.showCountdownRsvpSection !== false && (
+        <MarriageCountdown data={data} />
+      )}
 
     </div>
   );

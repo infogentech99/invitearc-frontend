@@ -9,7 +9,7 @@ import { assets } from "../assets";
 export default function CoupleMessage({ data }) {
   const [coupleBg, setCoupleBg] = useState(assets.couple_bg);
   const extractImageSrc = (image) => {
-    if (!image) return ""; 
+    if (!image) return "";
     if (typeof image === "string") return image;
     return image?.image || image?.src || image?.url || "";
   };
@@ -80,72 +80,93 @@ export default function CoupleMessage({ data }) {
           backgroundImage: `url(${assets.couple_bg})`,
         }}
       >
-        <div className="lg:h-520 md:h-440 h-530 pt-2 flex flex-col  items-center">
-          <h1 className="lg:text-[60px] md:text-3xl text-[32px] text-center text-[#FFF5B9] lg:pt-36 pt-12 font-garamond px-6 leading-12" data-preview-field="coupleMessageTitle">
+      
+        <div className="min-h-screen h-auto pt-2 pb-12 flex flex-col items-center">
+          <h1
+            className="lg:text-[60px] md:text-3xl text-[32px] text-center text-[#FFF5B9] lg:pt-36 pt-12 font-garamond px-6 leading-12"
+            data-preview-field="coupleMessageTitle"
+          >
             {coupleTitle}
           </h1>
-          <h2 className="lg:text-[100px] text-[60px]  text-center text-[#FFF5B9] lg:px-60 font-parisienne px-6 lg:mt-28 mt-12 font-Cormorant-upright lg:leading-8 md:leading-8 leading-6" data-preview-field="coupleMessageDescription">
+          <h2
+            className="lg:text-[100px] text-[60px]  text-center text-[#FFF5B9] lg:px-60 font-parisienne px-6 lg:mt-28 mt-12 font-Cormorant-upright lg:leading-8 md:leading-8 leading-6"
+            data-preview-field="coupleMessageDescription"
+          >
             {coupleDescription}
           </h2>
-          <div className="w-full lg:w-3/4 md:mt-32 mt-12" data-preview-field="coupleMessageCarouselImages">
-            <Swiper
-              effect={"coverflow"}
-              centeredSlides={true}
-              // slidesPerView={5}
-              breakpoints={{
-                0: {
-                  slidesPerView: 1.5,
-                },
-                640: {
-                  slidesPerView: 2,
-                },
-                1024: {
-                  slidesPerView: 3,
-                },
-              }}
-              spaceBetween={-60}
-              loop={true}
-              autoplay={{
-                delay: 2000,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: false,
-              }}
-              speed={1200}
-              coverflowEffect={{
-                rotate: 0,
-                stretch: 0,
-                depth: 300,
-                modifier: 2,
-                slideShadows: false,
-              }}
-              pagination={{ clickable: true }}
-              modules={[EffectCoverflow, Pagination, Autoplay]}
-              className="mySwiper"
+          {data?.showCoupleMessageCarouselImages !== false && (
+            <div
+              className="w-full lg:w-3/4 md:mt-32 mt-12"
+              data-preview-field="coupleMessageCarouselImages"
             >
-              {carouselImages.map((image, index) => {
-                const src = extractImageSrc(image);
-                if (!src) return null;
+              <Swiper
+                effect={"coverflow"}
+                centeredSlides={true}
+                // slidesPerView={5}
+                breakpoints={{
+                  0: {
+                    slidesPerView: 1.5,
+                  },
+                  640: {
+                    slidesPerView: 2,
+                  },
+                  1024: {
+                    slidesPerView: 3,
+                  },
+                }}
+                spaceBetween={-60}
+                loop={true}
+                autoplay={{
+                  delay: 2000,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: false,
+                }}
+                speed={1200}
+                coverflowEffect={{
+                  rotate: 0,
+                  stretch: 0,
+                  depth: 300,
+                  modifier: 2,
+                  slideShadows: false,
+                }}
+                pagination={{ clickable: true }}
+                modules={[EffectCoverflow, Pagination, Autoplay]}
+                className="mySwiper"
+              >
+                {carouselImages.map((image, index) => {
+                  const src = extractImageSrc(image);
+                  if (!src) return null;
 
-                return (
-                  <SwiperSlide key={`${src}-${index}`}>
-                    <img src={src} alt={`Couple ${index + 1}`} />
-                  </SwiperSlide>
-                );
-              })}
-            </Swiper>
-          </div>
+                  return (
+                    <SwiperSlide key={`${src}-${index}`}>
+                      <img src={src} alt={`Couple ${index + 1}`} />
+                    </SwiperSlide>
+                  );
+                })}
+              </Swiper>
+            </div>
+          )}
 
-          <h1 className=" lg:text-[100px] text-[60px] md:text-7xl text-center text-[#FFF5B9] lg:pt-32 pt-12 font-parisienne " data-preview-field="coupleMessageThingsToKnowTitle">
+          <h1
+            className=" lg:text-[100px] text-[60px] md:text-7xl text-center text-[#FFF5B9] lg:pt-32 pt-12 font-parisienne "
+            data-preview-field="coupleMessageThingsToKnowTitle"
+          >
             {thingsToKnowTitle}
           </h1>
 
-          <div className="flex justify-center mt-10 md:pb-12 pb-16 lg:px-50">
-            <div className="
-            grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 lg:gap-4 gap-10 sm:gap-16 md:mt-15 justify-center items-center
-          
-            ">
-              
-              <div className="flex flex-col items-center justify-center text-center 3xl:w-80" data-preview-field="coupleMessageWeatherImage">
+          <div className="flex justify-center mt-10 md:pb-12 pb-16 lg:px-50 px-5">
+            <div
+              className="
+    flex flex-col md:flex-row
+    justify-center items-center
+    gap-10 md:gap-10 lg:gap-16
+    w-full mx-auto
+  "
+            >
+              <div
+                className="flex flex-col items-center justify-center text-center w-full md:w-auto md:max-w-[300px]"
+                data-preview-field="coupleMessageWeatherImage"
+              >
                 {data?.coupleMessageWeatherImage !== "" && (
                   <img
                     src={weatherImage}
@@ -153,15 +174,24 @@ export default function CoupleMessage({ data }) {
                     className="lg:h-20 lg:w-24 h-26 w-32 "
                   />
                 )}
-                <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond" data-preview-field="coupleMessageWeatherTitle">
+                <h2
+                  className="lg:text-[32px] text-[32px] text-[#FFF5B9] mt-2 font-garamond"
+                  data-preview-field="coupleMessageWeatherTitle"
+                >
                   {weatherTitle}
                 </h2>
-                <p className="md:text-[18px] text-[14px] text-[#FFF5B9] mt-1 font-cormorant md:leading-5" data-preview-field="coupleMessageWeatherDetails">
+                <p
+                  className="md:text-[18px] text-[16px] text-[#FFF5B9] mt-1 font-cormorant md:leading-5"
+                  data-preview-field="coupleMessageWeatherDetails"
+                >
                   {weatherDetails}
                 </p>
               </div>
 
-              <div className="flex flex-col items-center justify-center text-center " data-preview-field="coupleMessageLocationImage">
+              <div
+                className="flex flex-col items-center justify-center text-center w-full md:w-auto md:max-w-[300px]"
+                data-preview-field="coupleMessageLocationImage"
+              >
                 {data?.coupleMessageLocationImage !== "" && (
                   <img
                     src={locationImage}
@@ -169,28 +199,21 @@ export default function CoupleMessage({ data }) {
                     className="lg:h-20 lg:w-24 h-26 w-32 "
                   />
                 )}
-                <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond" data-preview-field="coupleMessageLocationTitle">
+                <h2
+                  className="lg:text-[32px] text-[40px] text-[#FFF5B9] mt-2 font-garamond"
+                  data-preview-field="coupleMessageLocationTitle"
+                >
                   {locationTitle}
                 </h2>
                 <span className="md:text-[20px] text-[16px] md:leading-5 text-[#FFF5B9] mt-1 font-cormorant">
-                  {locationDetails.split("\n")[0]}
+                  {locationDetails}
                 </span>
-                <p className="md:text-[18px] text-[14px] md:leading-5 text-[#FFF5B9] mt-1 font-cormorant" data-preview-field="coupleMessageLocationDetails">
-                  {locationDetails
-                    .split("\n")
-                    .slice(1)
-                    .map((line, index) => (
-                      <span key={`${line}-${index}`}>
-                        {line}
-                        <br />
-                      </span>
-                    ))}
-                </p>
-              
               </div>
 
-
-              <div className="flex flex-col items-center justify-center text-center 3xl:w-80" data-preview-field="coupleMessageParkingImage">
+              <div
+                className="flex flex-col items-center justify-center text-center w-full md:w-auto md:max-w-[300px]"
+                data-preview-field="coupleMessageParkingImage"
+              >
                 {data?.coupleMessageParkingImage !== "" && (
                   <img
                     src={parkingImage}
@@ -198,18 +221,27 @@ export default function CoupleMessage({ data }) {
                     className="lg:h-20 lg:w-24 h-26 w-32 "
                   />
                 )}
-                <h2 className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond" data-preview-field="coupleMessageParkingTitle">
+                <h2
+                  className="lg:text-[32px] text-[50px] text-[#FFF5B9] mt-2 font-garamond"
+                  data-preview-field="coupleMessageParkingTitle"
+                >
                   {parkingTitle}
                 </h2>
-                <p className="md:text-[18px] text-[14px] md:leading-5 text-[#FFF5B9] mt-1 font-cormorant" data-preview-field="coupleMessageParkingDetails">
+                <p
+                  className="md:text-[18px] text-[16px] md:leading-5 text-[#FFF5B9] mt-1 font-cormorant"
+                  data-preview-field="coupleMessageParkingDetails"
+                >
                   {parkingDetails}
                 </p>
               </div>
             </div>
           </div>
-          <h2 className="lg:text-[30px] text-[18px] text-center text-[#FFF5B9] lg:px-60 px-6  mb-12 font-cormorant" data-preview-field="coupleMessageThingsToKnowDescription">
+          <h2
+            className="lg:text-[30px] text-[18px] text-center text-[#FFF5B9] lg:px-60 px-6  mb-12 font-cormorant"
+            data-preview-field="coupleMessageThingsToKnowDescription"
+          >
             {thingsToKnowDescription}
-          </h2>   
+          </h2>
         </div>
       </div>
     </>

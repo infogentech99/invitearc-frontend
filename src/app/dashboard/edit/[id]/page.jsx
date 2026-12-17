@@ -15,6 +15,7 @@ import { IoDesktopOutline } from "react-icons/io5";
 import { uploadImage } from "../../../utils/uploadImage";
 import { uploadFile } from "../../../utils/uploadFile";
 import { IoMdArrowRoundBack } from "react-icons/io";
+import { X } from "lucide-react";
 
 import {
   getTemplateFieldConfig,
@@ -31,6 +32,7 @@ import RsvpEditor from "../../../../components/editor/RsvpEditor";
 import CountdownEditor from "../../../../components/editor/CountdownEditor";
 import MusicEditor from "../../../../components/editor/MusicEditor";
 import PublishShareEditor from "../../../../components/editor/PublishShareEditor";
+import VisibilityEditor from "../../../../components/editor/VisibilityEditor";
 export default function EditTemplatePage() {
   const { user, token, loading } = useContext(AuthContext);
   const params = useParams();
@@ -1147,6 +1149,8 @@ export default function EditTemplatePage() {
                                 ? "Countdown Details"
                                 : activeTab === "music"
                                   ? "Music Details"
+                                          : activeTab === "visibility"
+                                            ? "Section Visibility"
                                           : activeTab === "IvoryTab"
                                             ? "IvoryTab Details"
                                   : "Publish & Share"}
@@ -1165,6 +1169,8 @@ export default function EditTemplatePage() {
                                 ? "Set the countdown title, target date, and description for the marriage countdown section."
                                 : activeTab === "music"
                                   ? "Upload background music for your invitation."
+                                  : activeTab === "visibility"
+                                    ? "Choose which sections to show or hide on your invitation."
                                   : activeTab === "IvoryTab"
                                     ? "Edit Ivory template fields."
                                   : "Publish your template and update the share link, preview image, title, and description."}
@@ -1197,6 +1203,14 @@ export default function EditTemplatePage() {
                         updateField={updateField}
                         handleMusicUpload={handleMusicUpload}
                         isMusicUploading={isMusicUploading}
+                      />
+                    )}
+
+                    {activeTab === "visibility" && (
+                      <VisibilityEditor
+                        sections={fieldConfig?.visibilitySections}
+                        editorData={editorData}
+                        updateField={updateField}
                       />
                     )}
 
@@ -1245,8 +1259,12 @@ export default function EditTemplatePage() {
                           (templateSlug === "starlight" &&
                           field.name === "religiousSign"
                             ? starlightAssets.symbol
-                            : "");
-                        const previewImage = value || defaultImage;
+                            : templateSlug === "hitched" &&
+                                field.name === "religiousSign"
+                              ? templateAssets?.hitched?.ganesh
+                              : "");
+                        const previewImage =
+                          value === null ? "" : value || defaultImage;
 
                         return (
                           <div
@@ -1261,7 +1279,7 @@ export default function EditTemplatePage() {
                                 {field.label || field.name}
                               </label>
                               <div className="mt-3">
-                                <div className="h-32 w-48 overflow-hidden rounded-xl border border-slate-200 bg-white">
+                                <div className="relative h-32 w-48 overflow-hidden rounded-xl border border-slate-200 bg-white">
                                   {previewImage ? (
                                     <img
                                       src={previewImage}
@@ -1273,6 +1291,21 @@ export default function EditTemplatePage() {
                                       No image selected
                                     </div>
                                   )}
+                                  {templateSlug === "hitched" &&
+                                    field.name === "religiousSign" &&
+                                    previewImage && (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          updateField(field.name, null)
+                                        }
+                                        aria-label={`Remove ${field.label || field.name} from the invitation`}
+                                        title="Remove image from invitation"
+                                        className="absolute right-1 top-1 rounded-full border border-slate-200 bg-white/90 p-1 text-slate-700 shadow-sm transition hover:bg-white cursor-pointer"
+                                      >
+                                        <X size={14} />
+                                      </button>
+                                    )}
                                 </div>
                                 <label className="mt-3 inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#861E1D] px-4 py-2 text-sm font-medium text-white hover:bg-[#6f191c]">
                                   {value
@@ -1290,7 +1323,9 @@ export default function EditTemplatePage() {
                                   />
                                 </label>
                                 <p className="mt-2 text-xs text-slate-500">
-                                  {value
+                                  {value === null
+                                    ? "Image removed"
+                                    : value
                                     ? "Custom image uploaded"
                                     : "Using default image"}
                                 </p>

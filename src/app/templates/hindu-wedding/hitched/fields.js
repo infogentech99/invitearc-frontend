@@ -6,6 +6,7 @@ import {
 } from "react-icons/fa";
 import { GiLoveSong } from "react-icons/gi";
 import { AiOutlineShareAlt } from "react-icons/ai";
+import { LuEye } from "react-icons/lu";
 
 export const hitchedEditorFields = {
   tabs: [
@@ -43,6 +44,33 @@ export const hitchedEditorFields = {
       id: "publish",
       label: "Publish",
       icon: AiOutlineShareAlt,
+    },
+    {
+      id: "visibility",
+      label: "Visibility",
+      icon: LuEye,
+    },
+  ],
+  visibilitySections: [
+    {
+      key: "showCoupleMessageSection",
+      title: "Couple Message",
+      description: "Show or hide the couple message section.",
+    },
+    {
+      key: "showInvitationMonogram",
+      title: "Invitation Monogram",
+      description: "Show or hide the invitation monogram.",
+    },
+    {
+      key: "showCountdownRsvpSection",
+      title: "Countdown/RSVP",
+      description: "Show or hide the countdown and RSVP section.",
+    },
+    {
+      key: "showMusic",
+      title: "Music",
+      description: "Show or hide the music player.",
     },
   ],
   detailFields: [
@@ -89,6 +117,7 @@ export const hitchedEditorFields = {
     {
       name: "coupleMessageCarouselImages",
       label: "Upload Couple Images",
+      showHideToggle: true,
     },
     {
       name: "coupleMessageThingsToKnowTitle",
@@ -101,7 +130,21 @@ export const hitchedEditorFields = {
       type: "textarea",
     },
 
-      {
+     
+    {
+      name: "coupleMessageWeatherImage",
+      label: "Weather Image",
+      type: "image",
+    },
+    { name: "coupleMessageWeatherTitle", label: "Weather title", type: "text" },
+    {
+      name: "coupleMessageWeatherDetails",
+      label: "Weather details",
+      type: "textarea",
+    },
+
+
+ {
       name: "coupleMessageLocationImage",
       label: "Location Image",
       type: "image",
@@ -116,17 +159,8 @@ export const hitchedEditorFields = {
       label: "Location details",
       type: "textarea",
     },
-    {
-      name: "coupleMessageWeatherImage",
-      label: "Weather Image",
-      type: "image",
-    },
-    { name: "coupleMessageWeatherTitle", label: "Weather title", type: "text" },
-    {
-      name: "coupleMessageWeatherDetails",
-      label: "Weather details",
-      type: "textarea",
-    },
+
+
 
     {
       name: "coupleMessageParkingImage",

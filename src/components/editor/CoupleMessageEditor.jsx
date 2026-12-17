@@ -123,6 +123,22 @@ export default function CoupleMessageEditor({
               {label}
             </label>
           </div>
+          {field.showHideToggle && ( 
+            <label className="inline-flex items-center gap-2 text-sm text-slate-700">
+              <input
+                type="checkbox"
+                checked={editorData.showCoupleMessageCarouselImages !== false}
+                onChange={(event) =>
+                  updateCoupleMessageField(
+                    "showCoupleMessageCarouselImages",
+                    event.target.checked,
+                  )
+                }
+                className="h-4 w-4 accent-[#861E1D]"
+              />
+              Show couple images on invitation
+            </label>
+          )}
           <input
             type="file"
             accept="image/*"

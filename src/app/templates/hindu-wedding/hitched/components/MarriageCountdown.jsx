@@ -72,13 +72,14 @@ export default function MarriageCountdown({ data }) {
   const whatsappHref = `https://wa.me/${String(whatsappNumber).replace(/\D/g, "")}`;
   const locationTitle = data?.coupleMessageLocationTitle || "Location";
   const rsvpSectionHeading =
-    data?.rsvpSectionHeading || 
+    data?.rsvpSectionHeading ||
     data?.customData?.rsvpSectionHeading ||
     "Awaiting the Pleasure of Your Company";
   const rsvpButtonText =
     (rsvpMode === "form"
       ? data?.rsvpFormButtonText || data?.customData?.rsvpFormButtonText
-      : data?.rsvpWhatsappButtonText || data?.customData?.rsvpWhatsappButtonText) ||
+      : data?.rsvpWhatsappButtonText ||
+        data?.customData?.rsvpWhatsappButtonText) ||
     data?.rsvpButtonText ||
     data?.customData?.rsvpButtonText ||
     (rsvpMode === "form" ? "Fill RSVP Form" : "Share your RSVP");
@@ -90,20 +91,27 @@ export default function MarriageCountdown({ data }) {
       <div
         className="bg-cover bg-no-repeat lg:pt-42 pt-12"
         id="countdown-section"
-       
         style={{
           backgroundImage: `url(${assets.couple_bg})`,
         }}
       >
-       
-        <p className="lg:text-[60px] text-4xl text-center text-[#FFF5B9]  mb-8 font-parisienne" data-preview-field="title">
+        <p
+          className="lg:text-[60px] text-4xl text-center text-[#FFF5B9]  mb-8 font-parisienne"
+          data-preview-field="title"
+        >
           {title}
         </p>
 
-        <p className="lg:text-[22px] text-[20px] text-[#FFF5B9] text-center lg:px-100 md:px-25 px-10 font-garamond" data-preview-field="description">
+        <p
+          className="lg:text-[22px] text-[20px] text-[#FFF5B9] text-center lg:px-100 md:px-25 px-10 font-garamond"
+          data-preview-field="description"
+        >
           {description}
         </p>
-        <h2 className="lg:text-[50px] text-4xl text-center text-[#FFF5B9] font-garamond mt-8" data-preview-field="timer">
+        <h2
+          className="lg:text-[50px] text-4xl text-center text-[#FFF5B9] font-garamond mt-8"
+          data-preview-field="timer"
+        >
           {timeLeft.days}D {timeLeft.hours}H {timeLeft.minutes}M
         </h2>
 
@@ -113,7 +121,10 @@ export default function MarriageCountdown({ data }) {
         >
           {rsvpMode === "form" ? (
             <div className="w-full max-w-xl rounded-3xl px-1 py-4 md:mt-4 flex flex-col items-center text-center">
-              <h3 className="lg:text-6xl text-[32px] md:text-[30px] text-[#FFF5B9] lg:pt-63 pt-1 font-Cormorant-upright md:leading-12 leading-8" data-preview-field="rsvpSectionHeading">
+              <h3
+                className="lg:text-6xl text-[32px] md:text-[30px] text-[#FFF5B9] lg:pt-63 pt-1 font-Cormorant-upright md:leading-12 leading-8"
+                data-preview-field="rsvpSectionHeading"
+              >
                 {rsvpSectionHeading}
               </h3>
               <a
@@ -124,7 +135,8 @@ export default function MarriageCountdown({ data }) {
               >
                 <button
                   type="button"
-                  className="rounded-xl bg-[#FFF5B9] md:px-8 py-1 px-4 text-[16px] md:text-[20px] font-bold text-[#861E1D] font-Cormorant-upright cursor-pointer" data-preview-field="rsvpButtonText"
+                  className="rounded-xl bg-[#FFF5B9] md:px-8 py-1 px-4 text-[16px] md:text-[20px] font-bold text-[#861E1D] font-Cormorant-upright cursor-pointer"
+                  data-preview-field="rsvpButtonText"
                 >
                   {rsvpButtonText}
                 </button>
@@ -133,7 +145,10 @@ export default function MarriageCountdown({ data }) {
           ) : (
             <div className="flex justify-center items-center mt-4">
               <div className="flex flex-col items-center text-center">
-                <h3 className="lg:text-6xl text-[32px] md:text-[40px] text-[#FFF5B9] lg:pt-63 pt-1 font-Cormorant-upright md:leading-12 leading-8" data-preview-field="rsvpSectionHeading">
+                <h3
+                  className="lg:text-6xl text-[32px] md:text-[40px] text-[#FFF5B9] lg:pt-63 pt-1 font-Cormorant-upright md:leading-12 leading-8"
+                  data-preview-field="rsvpSectionHeading"
+                >
                   {rsvpSectionHeading}
                 </h3>
 
@@ -149,7 +164,10 @@ export default function MarriageCountdown({ data }) {
                     className="lg:h-10 lg:w-10 h-6 w-6"
                   />
 
-                  <button className="rounded-full md:px-4 py-2 px-1 text-[20px] md:text-[30px] font-semibold text-[#FFF5B9] cursor-pointer font-Cormorant-upright" data-preview-field="rsvpButtonText">
+                  <button
+                    className="rounded-full md:px-4 py-2 px-1 text-[20px] md:text-[30px] font-semibold text-[#FFF5B9] cursor-pointer font-Cormorant-upright"
+                    data-preview-field="rsvpButtonText"
+                  >
                     {rsvpButtonText}
                   </button>
                 </a>
