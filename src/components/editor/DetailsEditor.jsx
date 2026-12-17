@@ -1,4 +1,5 @@
 import { IoCloudUploadOutline } from "react-icons/io5";
+import { X } from "lucide-react";
 // import { assets } from "../../app/templates/sikh-wedding/jodi/assets";
 export default function DetailsEditor({
   detailFields,
@@ -38,6 +39,9 @@ export default function DetailsEditor({
               : (rawValue ?? "");
 
           if (type === "logo") {
+            const previewLogo =
+              rawValue === null ? "" : rawValue || defaultLogo;
+
             return (
               <div
                 key={name}
@@ -54,12 +58,29 @@ export default function DetailsEditor({
                   </label>
 
                   <div className=" items-center mt-3">
-                    <div className="w-48 h-32 rounded-xl overflow-hidden border border-slate-200 bg-white">
-                      <img
-                        src={editorData?.Logo || defaultLogo}
-                        alt="Logo"
-                        className="w-full h-full object-contain"
-                      />
+                    <div className="relative w-48 h-32 rounded-xl overflow-hidden border border-slate-200 bg-white">
+                      {previewLogo ? (
+                        <img
+                          src={previewLogo}
+                          alt="Logo"
+                          className="w-full h-full object-contain"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center text-xs text-slate-400">
+                          No logo selected
+                        </div>
+                      )}
+                      {previewLogo && (
+                        <button
+                          type="button"
+                          onClick={() => updateField(name, null)}
+                          aria-label="Remove logo from the invitation"
+                          title="Remove logo from the invitation"
+                          className="absolute right-1 top-1 rounded-full border border-slate-200 bg-white/90 p-1 text-slate-700 shadow-sm transition hover:bg-white cursor-pointer"
+                        >
+                          <X size={14} />
+                        </button>
+                      )}
                     </div>
 
                     <div className="flex flex-col gap-2 mt-3">
@@ -75,9 +96,11 @@ export default function DetailsEditor({
                       </label>
 
                       <p className="text-xs text-slate-500">
-                        {editorData?.Logo
+                        {rawValue === null
+                          ? "Logo removed"
+                          : rawValue
                           ? "✓ Custom logo uploaded"
-                          : "Your logo"}
+                          : "Using template default logo"}
                       </p>
                     </div>
                   </div>

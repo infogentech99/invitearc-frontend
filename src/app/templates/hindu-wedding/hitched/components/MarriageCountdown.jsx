@@ -4,7 +4,7 @@ import { assets } from "../assets";
 
 export default function MarriageCountdown({ data }) {
   // const [coupleBg, setCoupleBg] = useState(assets.couple_bg);
-  const targetDate = data?.marriageCountdownDate || "2026-12-21";
+  const targetDate = data?.marriageCountdownDate || "2027-02-21";
   const TARGET_DATE = new Date(targetDate).getTime();
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -89,14 +89,15 @@ export default function MarriageCountdown({ data }) {
   return (
     <>
       <div
-        className="bg-cover bg-no-repeat lg:pt-42 pt-12"
+        className="bg-cover bg-no-repeat min-h-screen h-auto  flex flex-col items-center"
         id="countdown-section"
         style={{
           backgroundImage: `url(${assets.couple_bg})`,
         }}
       >
+        <div className="pt-20">
         <p
-          className="lg:text-[60px] text-4xl text-center text-[#FFF5B9]  mb-8 font-parisienne"
+          className="lg:text-[60px] text-4xl text-center text-[#FFF5B9]  mb-8 font-parisienne "
           data-preview-field="title"
         >
           {title}
@@ -108,13 +109,15 @@ export default function MarriageCountdown({ data }) {
         >
           {description}
         </p>
-        <h2
-          className="lg:text-[50px] text-4xl text-center text-[#FFF5B9] font-garamond mt-8"
-          data-preview-field="timer"
-        >
-          {timeLeft.days}D {timeLeft.hours}H {timeLeft.minutes}M
-        </h2>
-
+        {data?.showMarriageCountdownTimer !== false && (
+          <h2
+            className="lg:text-[50px] text-4xl text-center text-[#FFF5B9] font-garamond mt-8"
+            data-preview-field="timer"
+          >
+            {timeLeft.days}D {timeLeft.hours}H {timeLeft.minutes}M
+          </h2>
+        )}
+</div>
         <div
           className="flex flex-col justify-center items-center 3xl:mt-0 lg:ml-140 ml-34 md:ml-50 lg:mt-40 md:mt-30 mt-40 md:-mb-25"
           id="rsvp-section"
@@ -127,20 +130,22 @@ export default function MarriageCountdown({ data }) {
               >
                 {rsvpSectionHeading}
               </h3>
-              <a
-                href={rsvpGoogleFormLink || "#"}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4"
-              >
-                <button
-                  type="button"
-                  className="rounded-xl bg-[#FFF5B9] md:px-8 py-1 px-4 text-[16px] md:text-[20px] font-bold text-[#861E1D] font-Cormorant-upright cursor-pointer"
-                  data-preview-field="rsvpButtonText"
+              {data?.showRsvpButton !== false && (
+                <a
+                  href={rsvpGoogleFormLink || "#"}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4"
                 >
-                  {rsvpButtonText}
-                </button>
-              </a>
+                  <button
+                    type="button"
+                    className="rounded-xl bg-[#FFF5B9] md:px-8 py-1 px-4 text-[16px] md:text-[20px] font-bold text-[#861E1D] font-Cormorant-upright cursor-pointer"
+                    data-preview-field="rsvpButtonText"
+                  >
+                    {rsvpButtonText}
+                  </button>
+                </a>
+              )}
             </div>
           ) : (
             <div className="flex justify-center items-center mt-4">
@@ -152,25 +157,27 @@ export default function MarriageCountdown({ data }) {
                   {rsvpSectionHeading}
                 </h3>
 
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-3 flex items-center justify-center gap-1 cursor-pointer"
-                >
-                  <img
-                    src={assets.whatsapp}
-                    alt="WhatsApp"
-                    className="lg:h-10 lg:w-10 h-6 w-6"
-                  />
-
-                  <button
-                    className="rounded-full md:px-4 py-2 px-1 text-[20px] md:text-[30px] font-semibold text-[#FFF5B9] cursor-pointer font-Cormorant-upright"
-                    data-preview-field="rsvpButtonText"
+                {data?.showRsvpButton !== false && (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 flex items-center justify-center gap-1 cursor-pointer"
                   >
-                    {rsvpButtonText}
-                  </button>
-                </a>
+                    <img
+                      src={assets.whatsapp}
+                      alt="WhatsApp"
+                      className="lg:h-10 lg:w-10 h-6 w-6"
+                    />
+
+                    <button
+                      className="rounded-full md:px-4 py-2 px-1 text-[20px] md:text-[30px] font-semibold text-[#FFF5B9] cursor-pointer font-Cormorant-upright"
+                      data-preview-field="rsvpButtonText"
+                    >
+                      {rsvpButtonText}
+                    </button>
+                  </a>
+                )}
               </div>
             </div>
           )}

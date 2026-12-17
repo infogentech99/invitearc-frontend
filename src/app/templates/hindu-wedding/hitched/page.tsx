@@ -270,14 +270,14 @@ export default function Home({
     <div>
 
       {data?.showMusic !== false && (
-      <button
-        onClick={() => {
-          started ? toggleMusic() : startMusic();
-        }}
-        className="fixed bottom-4 right-4 z-50 bg-[#FF35A1] text-white p-3 rounded-xl text-xl cursor-pointer"
-      >
-        {playing ? "⏸" : "▶"}
-      </button>
+        <button
+          onClick={() => {
+            started ? toggleMusic() : startMusic();
+          }}
+          className="fixed bottom-4 right-4 z-50 bg-[#FF35A1] text-white p-3 rounded-xl text-xl cursor-pointer"
+        >
+          {playing ? "⏸" : "▶"}
+        </button>
       )}
 
       <audio
@@ -585,23 +585,25 @@ export default function Home({
 
 
       {data?.showInvitationMonogram !== false && (
-      <div className="w-full relative">
-        <picture className="block w-full">
-          <source
-            media="(min-width: 768px)"
-            srcSet={assets.moon}
-          />
+        <div className="w-full relative">
+          <picture className="block w-full">
+            <source
+              media="(min-width: 768px)"
+              srcSet={assets.moon}
+            />
 
-          <img
-            src={assets.moon_mobile2}
-            alt=""
-            className="block w-full h-auto"
-          />
-        </picture>
-        <div className="absolute top-[25svh] md:top-[19svh] lg:top-[45svh] left-0 right-0 flex justify-center">
-          <img src={data?.Logo || assets.couple_logo} alt="logo" width={250} height={300} className="w-32 h-26 lg:w-40 lg:h-30" />
+            <img
+              src={assets.moon_mobile2}
+              alt=""
+              className="block w-full h-auto"
+            />
+          </picture>
+          <div className="absolute top-[25svh] md:top-[25svh] lg:top-[45svh]  left-0 right-0 flex justify-center">
+            {data?.Logo !== null && (
+              <img src={data?.Logo || assets.couple_logo} alt="logo" width={250} height={300} className="w-32 h-26 lg:w-40 lg:h-30" />
+            )}
+          </div>
         </div>
-      </div>
       )}
 
 

@@ -9,6 +9,7 @@ export default function RsvpEditor({
   updateField,
   formatFieldLabel,
   scrollToPreview,
+  showButtonVisibilityToggle = false,
 }) {
   const selectedMode = editorData.rsvpMode || "whatsapp";
   return (
@@ -97,6 +98,19 @@ export default function RsvpEditor({
               placeholder="RSVP via WhatsApp"
               className="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900"
             />
+            {showButtonVisibilityToggle && (
+              <label className="mt-2 flex items-center gap-2 text-sm text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={editorData.showRsvpButton !== false}
+                  onChange={(event) =>
+                    updateField("showRsvpButton", event.target.checked)
+                  }
+                  className="h-4 w-4 accent-[#861E1D]"
+                />
+                Show RSVP button on invitation
+              </label>
+            )}
           </div>
         </>
       )}
@@ -127,6 +141,19 @@ export default function RsvpEditor({
               placeholder="Fill RSVP Form"
               className="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900"
             />
+            {showButtonVisibilityToggle && (
+              <label className="mt-2 flex items-center gap-2 text-sm text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={editorData.showRsvpButton !== false}
+                  onChange={(event) =>
+                    updateField("showRsvpButton", event.target.checked)
+                  }
+                  className="h-4 w-4 accent-[#861E1D]"
+                />
+                Show RSVP button on invitation
+              </label>
+            )}
           </div>
         </>
       )}

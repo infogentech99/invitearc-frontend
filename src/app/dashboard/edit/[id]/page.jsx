@@ -234,7 +234,11 @@ export default function EditTemplatePage() {
   const TemplateComponent = templateSlug
     ? templateComponents[templateSlug]
     : null;
-  const defaultLogo = templateAssets?.[templateSlug]?.logo;
+  const defaultLogo =
+    templateAssets?.[templateSlug]?.logo ||
+    (templateSlug === "hitched"
+      ? templateAssets?.hitched?.couple_logo
+      : undefined);
   const fieldConfig = useMemo(
     () => getTemplateFieldConfig(templateSlug),
     [templateSlug],
@@ -1185,6 +1189,9 @@ export default function EditTemplatePage() {
                         updateField={updateField}
                         formatFieldLabel={formatFieldLabel}
                         scrollToPreview={scrollToPreviewField}
+                        showButtonVisibilityToggle={
+                          fieldConfig?.rsvpButtonShowHideToggle
+                        }
                       />
                     )}
 
@@ -1193,6 +1200,9 @@ export default function EditTemplatePage() {
                         editorData={editorData}
                         updateCoupleMessageField={updateCoupleMessageField}
                          scrollToPreview={scrollToPreviewField}
+                         showDateVisibilityToggle={
+                           fieldConfig?.countdownDateShowHideToggle
+                         }
                         // templateCountdownFields={templateCountdownFields}
                       />
                     )}
@@ -1385,7 +1395,7 @@ export default function EditTemplatePage() {
               </div>
             </aside>
 
-            <section className="space-y-4 lg:h-[calc(100vh-9rem)] lg:flex lg:flex-col">
+            <section className="space-y-4 lg:h-[calc(100vh)] 3xl:h-[calc(100vh-5rem)] lg:flex lg:flex-col lg:min-h-0">
               <div className="rounded-3xl bg-white lg:p-6 p-4 shadow-sm flex flex-col gap-4 lg:flex-row items-center lg:justify-between lg:flex-shrink-0">
                 <div id="preview-mode">
                   <p className="text-sm uppercase tracking-[0.08em] text-[#861E1D] font-semibold font-georgia">
@@ -1436,7 +1446,7 @@ export default function EditTemplatePage() {
               </div>
 
               <div
-                className="mx-auto mt-6 w-full overflow-hidden rounded-4xl border-[6px] bg-white shadow-xl transition-all lg:sticky lg:top-8 lg:h-[calc(100vh-14rem)]"
+                className="mx-auto mt-6 lg:mt-0 w-full overflow-hidden rounded-4xl border-[6px] bg-white shadow-xl transition-all lg:sticky lg:top-8 lg:flex-1 lg:min-h-0"
                 style={{
                   width: "100%",
                   maxWidth:

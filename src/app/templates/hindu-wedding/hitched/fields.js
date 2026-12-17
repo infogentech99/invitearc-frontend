@@ -73,6 +73,8 @@ export const hitchedEditorFields = {
       description: "Show or hide the music player.",
     },
   ],
+  countdownDateShowHideToggle: true,
+  rsvpButtonShowHideToggle: true,
   detailFields: [
     { name: "groomName", label: "Groom name", type: "text" },
     { name: "brideName", label: "Bride name", type: "text" },
@@ -93,6 +95,11 @@ export const hitchedEditorFields = {
       type: "textarea",
     },
     { name: "eventIntro", label: "Event intro", type: "text" },
+    {
+  name: "Logo",
+  label: "Wedding Logo",
+  type: "logo",
+},
     // { name: "noteText", label: "Note text", type: "textarea" },
   ],
   eventFields: [

@@ -1,9 +1,10 @@
 "use client";
 
 export default function CountdownEditor({
-  editorData = {}, 
+  editorData = {},
   updateCoupleMessageField,
   scrollToPreview,
+  showDateVisibilityToggle = false,
 }) {
   return (
     <div className="space-y-6">
@@ -39,6 +40,22 @@ export default function CountdownEditor({
           }
           className="w-full rounded-2xl border border-slate-200 bg-white p-3 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-200"
         />
+        {showDateVisibilityToggle && (
+          <label className="flex items-center gap-2 text-sm text-slate-700">
+            <input
+              type="checkbox"
+              checked={editorData.showMarriageCountdownTimer !== false}
+              onChange={(event) =>
+                updateCoupleMessageField(
+                  "showMarriageCountdownTimer",
+                  event.target.checked,
+                )
+              }
+              className="h-4 w-4 accent-[#861E1D]"
+            />
+            Show countdown date on invitation
+          </label>
+        )}
       </div>
 
       <div className="space-y-2" onClick={() => scrollToPreview("description")}>

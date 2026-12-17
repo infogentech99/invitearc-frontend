@@ -120,7 +120,7 @@ export default function Home({ data: initialTemplateData, isOwner = false }) {
     }));
   };
 
-  const targetDate = data?.marriageCountdownDate || "2026-12-21";
+  const targetDate = data?.marriageCountdownDate || "2027-02-21";
   const TARGET_DATE = new Date(targetDate).getTime();
   const [timeLeft, setTimeLeft] = useState({
     days: 0,

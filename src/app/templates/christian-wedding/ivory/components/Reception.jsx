@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 export default function Reception({ data }) {
 
   const targetDate =
-    data?.eventCountdown || "2026-12-21";
+    data?.eventCountdown || "2027-02-21";
 
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
