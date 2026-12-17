@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useEffect } from "react";
 import Image from "next/image";
 import { FaVideo } from "react-icons/fa6";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -11,15 +12,58 @@ const cards = [
 ];
 
 export default function HeroSection() {
-  const scrollInviteCards = (direction) => {
+  const scrollInviteCards = useCallback((direction) => {
     const slider = document.getElementById("invite-cards-slider");
     if (!slider) return;
 
-    slider.scrollBy({
-      left: direction * slider.clientWidth,
+    const slideCards = Array.from(slider.children);
+    if (!slideCards.length) return;
+
+    const sliderLeft = slider.getBoundingClientRect().left;
+    const currentIndex = slideCards.reduce((closestIndex, card, index) => {
+      const currentDistance = Math.abs(
+        slideCards[closestIndex].getBoundingClientRect().left - sliderLeft,
+      );
+      const nextDistance = Math.abs(
+        card.getBoundingClientRect().left - sliderLeft,
+      );
+
+      return nextDistance < currentDistance ? index : closestIndex;
+    }, 0);
+
+    if (direction > 0 && currentIndex === slideCards.length - 1) {
+      slider.scrollTo({ left: 0, behavior: "auto" });
+      return;
+    }
+
+    const nextIndex =
+      (currentIndex + direction + slideCards.length) % slideCards.length;
+    const nextLeft =
+      slider.scrollLeft +
+      slideCards[nextIndex].getBoundingClientRect().left -
+      sliderLeft;
+
+    slider.scrollTo({
+      left: nextLeft,
       behavior: "smooth",
     });
-  };
+  }, []);
+
+  useEffect(() => {
+    const mobileViewport = window.matchMedia("(max-width: 767px)");
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    if (reducedMotion.matches) return;
+
+    const intervalId = window.setInterval(() => {
+      if (mobileViewport.matches && !document.hidden) {
+        scrollInviteCards(1);
+      }
+    }, 4000);
+
+    return () => window.clearInterval(intervalId);
+  }, [scrollInviteCards]);
 
   return (
     <>
@@ -107,22 +151,22 @@ export default function HeroSection() {
     "
           >
             {/* Mobile Slider */}
-            <div
-              id="invite-cards-slider"
-              className="
+            <div className="relative -mx-5 md:mx-0">
+              <div
+                id="invite-cards-slider"
+                className="mx-5 md:mx-0
     flex gap-4 overflow-x-auto
     snap-x snap-mandatory
-    scroll-smooth
     pb-3
     md:grid md:grid-cols-3
     md:overflow-visible md:pb-0
   "
-              style={{ scrollbarWidth: "none" }}
-            >
+                style={{ scrollbarWidth: "none" }}
+              >
               {/* first */}
               <div
                 className="w-full shrink-0 snap-start
-        flex items-center gap-6
+        flex items-center justify-center gap-6
         rounded-2xl
         border 
         px-6 py-6
@@ -194,7 +238,7 @@ export default function HeroSection() {
               {/* Video Invites */}
               <div
                 className="w-full shrink-0 snap-start
-        flex items-center gap-6
+        flex items-center justify-center gap-6
         rounded-2xl
         border border-[#ead8d2]
         bg-[#fffaf6]
@@ -275,7 +319,7 @@ export default function HeroSection() {
               {/*  Ready To Use Invites */}
               <div
                 className="w-full shrink-0 snap-start
-        flex items-center gap-6
+        flex items-center justify-center gap-6
         rounded-2xl
         border border-[#ead8d2]
         bg-[#fffaf6]
@@ -329,25 +373,24 @@ export default function HeroSection() {
                   </a>
                 </div>
               </div>
-            </div>
+              </div>
 
-            <div className="mt-3 flex justify-center gap-4 md:hidden">
               <button
                 type="button"
                 aria-label="Previous invite section"
                 onClick={() => scrollInviteCards(-1)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8c1e1e] text-[#8c1e1e]"
+                className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#8c1e1e] bg-white text-[#8c1e1e] md:hidden"
               >
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                <ChevronLeft className="h-5 w-5 cursor-pointer" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 aria-label="Next invite section"
                 onClick={() => scrollInviteCards(1)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8c1e1e] text-[#8c1e1e]"
+                className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#8c1e1e] bg-white text-[#8c1e1e] md:hidden"
               >
-                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                <ChevronRight className="h-5 w-5 cursor-pointer" aria-hidden="true" />
               </button>
             </div>
           </div>
