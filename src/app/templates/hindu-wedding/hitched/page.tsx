@@ -458,7 +458,7 @@ export default function Home({
 
 
 
-            <div className="flex justify-center mt-20 flex-wrap lg:px-0 md:px-10 px-12" id="events-section">
+            <div className="flex justify-center mt-20 flex-wrap lg:px-0 md:px-10 px-0" id="events-section">
               <div
                 className={`grid gap-16 lg:gap-26 lg:px-18 3xl:px-0 ${data?.events?.length === 1
                   ? "grid-cols-1 justify-items-center"
@@ -598,7 +598,7 @@ export default function Home({
               className="block w-full h-auto"
             />
           </picture>
-          <div className="absolute top-[25svh] md:top-[25svh] lg:top-[45svh]  left-0 right-0 flex justify-center">
+          <div className="absolute top-[25svh] md:top-1/4 lg:top-[40svh]  left-0 right-0 flex justify-center">
             {data?.Logo !== null && (
               <img src={data?.Logo || assets.couple_logo} alt="logo" width={250} height={300} className="w-32 h-26 lg:w-40 lg:h-30" />
             )}
