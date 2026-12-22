@@ -209,7 +209,7 @@ export default function EditTemplatePage() {
           ...defaultData,
           ...customData,
           events:
-            customData.events?.length > 0
+            Array.isArray(customData.events)
               ? customData.events
               : defaultData.events?.length > 0
                 ? defaultData.events
@@ -1266,13 +1266,16 @@ export default function EditTemplatePage() {
                         const value = editorData?.[field.name];
                         const defaultImage =
                           field.defaultValue ||
-                          (templateSlug === "starlight" &&
+                          (templateSlug === "jodi" &&
                           field.name === "religiousSign"
-                            ? starlightAssets.symbol
-                            : templateSlug === "hitched" &&
-                                field.name === "religiousSign"
-                              ? templateAssets?.hitched?.ganesh
-                              : "");
+                            ? templateAssets?.jodi?.vachan
+                            : templateSlug === "starlight" &&
+                              field.name === "religiousSign"
+                              ? starlightAssets.symbol
+                              : templateSlug === "hitched" &&
+                                  field.name === "religiousSign"
+                                ? templateAssets?.hitched?.ganesh
+                                : "");
                         const previewImage =
                           value === null ? "" : value || defaultImage;
 
@@ -1301,7 +1304,8 @@ export default function EditTemplatePage() {
                                       No image selected
                                     </div>
                                   )}
-                                  {templateSlug === "hitched" &&
+                                  {
+                                  // templateSlug === "hitched" &&
                                     field.name === "religiousSign" &&
                                     previewImage && (
                                       <button

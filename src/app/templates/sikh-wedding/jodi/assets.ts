@@ -3,7 +3,7 @@ import small_laavan from "./assets/small_laavan.webp";
 import laavan_mobile from "./assets/laavan_mobile.webp";
 import whatsapp from "./assets/whatsapp.webp";
 import Anand_Karaj from "./assets/Anand_Karaj.webp";
-import bg_four from "./assets/bg_four.webp";
+// import bg_four from "./assets/bg_four.webp";
 import bg_three from "./assets/bg_three.webp";
 import bg_two from "./assets/bg_two.webp";
 import cocktail from "./assets/cocktail.webp";
@@ -27,7 +27,8 @@ import three from "./assets/three.webp";
 import two from "./assets/two.webp";
 import vachan from "./assets/vachan.webp";
 import weather from "./assets/weather.png";
-import petals from "./assets/flower_petals.webp"
+import petals from "./assets/flower_petals.webp";
+import couple_bottom from "./assets/couple_bottom.webp";
 
 export const assets ={
 desktop_bg:desktop_bg.src,
@@ -35,7 +36,7 @@ small_laavan:small_laavan.src,
 laavan_mobile:laavan_mobile.src,
 whatsapp:whatsapp.src,
 Anand_Karaj:Anand_Karaj.src,
-bg_four:bg_four.src,
+// bg_four:bg_four.src,
 bg_three:bg_three.src,
 bg_two:bg_two.src,
 cocktail:cocktail.src,
@@ -61,5 +62,5 @@ vachan:vachan.src,
 weather:weather.src,
 background_song: "/template-audio/laavan.mp3",
 petals:petals.src,
-
+couple_bottom:couple_bottom.src,
 }

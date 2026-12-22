@@ -5,7 +5,8 @@ import {
   FaStopwatch,
 } from "react-icons/fa";
 import { GiLoveSong } from "react-icons/gi";
-import { AiOutlineShareAlt } from "react-icons/ai"; 
+import { AiOutlineShareAlt } from "react-icons/ai";
+import { LuEye } from "react-icons/lu";
 
 export const jodiEditorFields = {
   tabs: [
@@ -44,14 +45,49 @@ export const jodiEditorFields = {
       label: "Publish",
       icon: AiOutlineShareAlt,
     },
+    {
+      id: "visibility",
+      label: "Visibility",
+      icon: LuEye,
+    },
   ],
-detailFields: [
-   { name: "groomName", label: "Groom name", type: "text" },
+
+  visibilitySections: [
+    {
+      key: "showCoupleMessageSection",
+      title: "Couple Message",
+      description: "Show or hide the couple message section.",
+    },
+    {
+      key: "showInvitationMonogram",
+      title: "Invitation Monogram",
+      description: "Show or hide the invitation monogram.",
+    },
+    {
+      key: "showCountdownRsvpSection",
+      title: "Countdown",
+      description: "Show or hide the countdown section.",
+    },
+    {
+      key: "showMusic",
+      title: "Music",
+      description: "Show or hide the music player.",
+    },
+  ],
+
+  countdownDateShowHideToggle: true,
+
+  detailFields: [
+    { name: "groomName", label: "Groom name", type: "text" },
     { name: "brideName", label: "Bride name", type: "text" },
-    {name: "religiousMantra", label: "Religious Mantra", type:"text"},
-      { name: "religiousSign", label: "Religious Sign", type: "religiousSign" },
-     { name: "blessingMessage", label: "Blessing message", type: "text" },
-     { name: "brideGrandParentsName", label: "GrandParents Name", type: "textarea" },
+    { name: "religiousMantra", label: "Religious Mantra", type: "text" },
+    { name: "religiousSign", label: "Religious Sign", type: "religiousSign" },
+    { name: "blessingMessage", label: "Blessing message", type: "text" },
+    {
+      name: "brideGrandParentsName",
+      label: "GrandParents Name",
+      type: "textarea",
+    },
     { name: "familyName", label: "Family name", type: "text" },
     { name: "headline", label: "Headline", type: "text" },
     { name: "inviteLine", label: "Invitation line", type: "text" },
@@ -59,10 +95,10 @@ detailFields: [
     { name: "brideDetails", label: "Bride details", type: "textarea" },
     { name: "eventIntro", label: "Event intro", type: "text" },
     {
-  name: "Logo",
-  label: "Wedding Logo",
-  type: "logo",
-},
+      name: "Logo",
+      label: "Wedding Logo",
+      type: "logo",
+    },
   ],
   eventFields: [
     { name: "title_ceremony", label: "Title", type: "text" },
@@ -75,47 +111,78 @@ detailFields: [
   ],
 
   coupleMessageFields: [
-    {name: "thankyoutitle", label:"Thank you title", type: "text"},
-    {name: "thankyoumessage", label:"Thank you Message", type: "textarea"},
+    { name: "thankyoutitle", label: "Thank you title", type: "text" },
+    { name: "thankyoumessage", label: "Thank you Message", type: "textarea" },
     { name: "coupleMessageTitle", label: "Couple message title", type: "text" },
-    { name: "coupleMessageDescription", label: "Couple message description", type: "textarea" },
+    {
+      name: "coupleMessageDescription",
+      label: "Couple message description",
+      type: "textarea",
+    },
 
-{
-  name: "coupleMessageImages.image1",
-  label: "Couple Image 1",
-  type: "image",
-},
-{
-  name: "coupleMessageImages.image2",
-  label: "Couple Image 2",
-  type: "image",
-},
-{
-  name: "coupleMessageImages.image3",
-  label: "Couple Image 3",
-  type: "image",
-},
-{
-  name: "coupleMessageImages.image4",
-  label: "Couple Image 4",
-  type: "image",
-},
+    {
+      name: "coupleMessageImages.image1",
+      label: "Couple Image 1",
+      type: "image",
+    },
+    {
+      name: "coupleMessageImages.image2",
+      label: "Couple Image 2",
+      type: "image",
+    },
+    {
+      name: "coupleMessageImages.image3",
+      label: "Couple Image 3",
+      type: "image",
+    },
+    {
+      name: "coupleMessageImages.image4",
+      label: "Couple Image 4",
+      type: "image",
+    },
 
+    {
+      name: "coupleMessageThingsToKnowTitle",
+      label: "Guide title",
+      type: "text",
+    },
 
-    { name: "coupleMessageThingsToKnowTitle", label: "Guide title", type: "text" },
-    { name: "coupleMessageThingsToKnowDescription", label: "Guide description", type: "textarea" },
-
-    { name: "coupleMessageWeatherImage", label: "Weather Image", type: "image" },
+    {
+      name: "coupleMessageWeatherImage",
+      label: "Weather Image",
+      type: "image",
+    },
     { name: "coupleMessageWeatherTitle", label: "Weather title", type: "text" },
-    { name: "coupleMessageWeatherDetails", label: "Weather details", type: "textarea" },
+    {
+      name: "coupleMessageWeatherDetails",
+      label: "Weather details",
+      type: "textarea",
+    },
 
     { name: "coupleMessageStaffImage", label: "Staff Image", type: "image" },
     { name: "coupleMessageStaffTitle", label: "Staff title", type: "text" },
-    { name: "coupleMessageStaffDetails", label: "Staff details", type: "textarea" },
-    
-    { name: "coupleMessageParkingImage", label: "Parking Image", type: "image" },
+    {
+      name: "coupleMessageStaffDetails",
+      label: "Staff details",
+      type: "textarea",
+    },
+
+    {
+      name: "coupleMessageParkingImage",
+      label: "Parking Image",
+      type: "image",
+    },
     { name: "coupleMessageParkingTitle", label: "Parking title", type: "text" },
-    { name: "coupleMessageParkingDetails", label: "Parking details", type: "textarea" },
+    {
+      name: "coupleMessageParkingDetails",
+      label: "Parking details",
+      type: "textarea",
+    },
+    {
+      name: "coupleMessageThingsToKnowDescription",
+      label: "Guide description",
+      type: "textarea",
+    },
   ],
 
   rsvpFields: [
@@ -144,5 +211,4 @@ detailFields: [
       type: "textarea",
     },
   ],
-
 };

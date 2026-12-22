@@ -81,6 +81,8 @@ const initialData = {
       link: "https://maps.app.goo.gl/fKxi3eDGsTSd5Aaz6?g_st=ic",
     },
   ],
+
+  religiousSign: assets.vachan,
 };
 
 export default function Home({
@@ -90,34 +92,29 @@ export default function Home({
   isOwner = false,
 }) {
   const [bgImage, setBgImage] = useState(assets.desktop_bg);
-  const [coupleImage, setCoupleImage] = useState(assets.desktop_bg);
 
   const [data, setData] = useState({
     ...initialData,
     ...(initialTemplateData || {}),
-    events:
-      (initialTemplateData?.events || []).map((event, index) => ({
-        ...initialData.events?.[index],
-        ...event,
-      })).length > 0
-        ? (initialTemplateData?.events || []).map((event, index) => ({
-            ...initialData.events?.[index],
-            ...event,
-          }))
-        : initialData.events,
+    events: (Array.isArray(initialTemplateData?.events)
+      ? initialTemplateData.events
+      : initialData.events
+    ).map((event, index) => ({
+      ...initialData.events?.[index],
+      ...event,
+    })),
   });
 
   useEffect(() => {
     setData((prev) => ({
       ...prev,
       ...initialTemplateData,
-      events:
-        (initialTemplateData?.events || []).length > 0
-          ? (initialTemplateData?.events || []).map((event, index) => ({
-              ...initialData.events?.[index],
-              ...event,
-            }))
-          : prev.events || initialData.events,
+      events: Array.isArray(initialTemplateData?.events)
+        ? initialTemplateData.events.map((event, index) => ({
+            ...initialData.events?.[index],
+            ...event,
+          }))
+        : prev.events,
     }));
   }, [initialTemplateData]);
 
@@ -137,7 +134,7 @@ export default function Home({
 
   const startMusic = async () => {
     const audio = audioRef.current;
-    if (!audio || started) return;
+    if (!audio || started || data?.showMusic === false) return;
 
     try {
       audio.volume = 0.3;
@@ -149,9 +146,9 @@ export default function Home({
 
   const toggleMusic = async () => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || data?.showMusic === false) return;
 
-    if (playing) {
+    if (!audio.paused) {
       audio.pause();
       setPlaying(false);
     } else {
@@ -162,6 +159,15 @@ export default function Home({
     }
   };
 
+  useEffect(() => {
+    if (data?.showMusic === false) {
+      audioRef.current?.pause();
+      setStarted(false);
+      setPlaying(false);
+    }
+  }, [data?.showMusic]);
+
+  // First user interaction (mobile + desktop)
   useEffect(() => {
     const handler = () => startMusic();
 
@@ -194,36 +200,18 @@ export default function Home({
     return () => window.removeEventListener("resize", updateBg);
   }, []);
 
-  useEffect(() => {
-    const coupleBg = () => {
-      if (window.innerWidth >= 1536) {
-        // Desktop Large
-        setCoupleImage(assets.bg_three);
-      } else if (window.innerWidth >= 768) {
-        // Tablet/Desktop
-        setCoupleImage(assets.bg_three);
-      } else {
-        // Mobile
-        setCoupleImage(assets.respo_three);
-      }
-    };
-
-    coupleBg();
-    window.addEventListener("resize", coupleBg);
-
-    return () => window.removeEventListener("resize", coupleBg);
-  }, []);
-
   return (
     <>
-      <button
-        onClick={() => {
-          started ? toggleMusic() : startMusic();
-        }}
-        className="fixed bottom-4 right-4 z-50 bg-[#FF35A1] text-white p-3 rounded-xl text-xl cursor-pointer"
-      >
-        {playing ? "⏸" : "▶"}
-      </button>
+      {data?.showMusic !== false && (
+        <button
+          onClick={() => {
+            started ? toggleMusic() : startMusic();
+          }}
+          className="fixed bottom-4 right-4 z-50 bg-[#FF35A1] text-white p-3 rounded-xl text-xl cursor-pointer"
+        >
+          {playing ? "⏸" : "▶"}
+        </button>
+      )}
 
       <audio
         key={backgroundMusicUrl}
@@ -245,77 +233,119 @@ export default function Home({
         <div className="pt-36 md:pt-100 lg:pt-135 3xl:pt-200 relative z-10">
           <h2
             className="text-[#AE633A] text-center leading-tight text-2xl md:text-5xl lg:text-[80px] pb-120
-                          md:pb-350 lg:pb-470 3xl:pb-550 flex flex-col items-center gap-y-0 lg:gap-y-5" id="details-section"
+                          md:pb-350 lg:pb-470 3xl:pb-550 flex flex-col items-center gap-y-0 lg:gap-y-5"
+            id="details-section"
           >
-            <span className="parisienne-regular">{data.groomName}</span>
+            <span className="parisienne-regular" data-preview-field="groomName">
+              {data.groomName}
+            </span>
 
             <span className="jacques-francois text-base md:text-2xl lg:text-[38px] tracking-widest">
               WEDS
             </span>
 
-            <span className="parisienne-regular">{data.brideName}</span>
+            <span className="parisienne-regular" data-preview-field="brideName">
+              {data.brideName}
+            </span>
           </h2>
 
           <div className="flex flex-col items-center text-center gap-6 mt-0 lg:pt-50 pt-0">
-            <p className="text-[#15528A] eb-garamond font-medium text-sm md:text-xl lg:text-2xl mt-6 md:w-50 w-30">
+            <p
+              className="text-[#15528A] eb-garamond font-medium text-sm md:text-xl lg:text-2xl mt-6 md:w-50 w-30"
+              data-preview-field="religiousMantra"
+            >
               {data.religiousMantra}
             </p>
 
-            <Image
-              src={data?.religiousSign || assets.vachan}
-              alt="idol"
-              width={100}
-              height={100}
-              className="w-20 h-15 md:w-40 md:h-30 lg:w-59 lg:h-45 object-cover"
-            />
+            {data?.religiousSign !== null && (
+              <img
+                src={data?.religiousSign || assets.vachan}
+                alt="idol"
+                width={100}
+                height={100}
+                className="w-20 h-15 md:w-40 md:h-30 lg:w-59 lg:h-45 object-contain"
+              />
+            )}
 
-            <p className="text-[#15528A] text-sm md:text-xl lg:text-3xl md:pt-8 eb-garamond font-medium">
+            <p
+              className="text-[#15528A] text-sm md:text-xl lg:text-3xl md:pt-8 eb-garamond font-medium"
+              data-preview-field="blessingMessage"
+            >
               {data.blessingMessage}
               <br />
-              {data.brideGrandParentsName}
+              <p data-preview-field="brideGrandParentsName">
+                {data.brideGrandParentsName}
+              </p>
             </p>
 
             <hr className="w-16 lg:w-24 border-[#15528A] my-2 md:my-4" />
-            <h2 className="text-[#15528A] text-xs md:text-lg lg:text-[26px] eb-garamond font-medium">
+            <h2
+              className="text-[#15528A] text-xs md:text-lg lg:text-[26px] eb-garamond font-medium"
+              data-preview-field="familyName"
+            >
               {data.familyName}
             </h2>
           </div>
 
           <div className="mt-8 text-center">
-            <h2 className="text-[#15528A] eb-garamond font-medium text-3xl md:text-5xl lg:text-6xl leading-tight lg:tracking-wide tracking-wider">
+            <h2
+              className="text-[#15528A] eb-garamond font-medium text-3xl md:text-5xl lg:text-6xl leading-tight lg:tracking-wide tracking-wider"
+              data-preview-field="headline"
+            >
               {data.headline}
             </h2>
 
-            <p className="text-[#15528A] eb-garamond font-medium text-sm md:text-xl lg:text-3xl mt-6">
+            <p
+              className="text-[#15528A] eb-garamond font-medium text-sm md:text-xl lg:text-3xl mt-6"
+              data-preview-field="inviteLine"
+            >
               {data.inviteLine}
             </p>
 
-            <h2 className="text-[#15528A] eb-garamond font-medium text-center mt-6 md:mt-14 text-4xl md:text-6xl lg:text-[100px] leading-tight">
+            <h2
+              className="text-[#15528A] eb-garamond font-medium text-center mt-6 md:mt-14 text-4xl md:text-6xl lg:text-[100px] leading-tight"
+              data-preview-field="groomName"
+            >
               {data.groomName}
             </h2>
 
-            <p className="text-[#15528A] eb-garamond font-medium text-sm md:text-xl lg:text-3xl mt-4">
+            <p
+              className="text-[#15528A] eb-garamond font-medium text-sm md:text-xl lg:text-3xl mt-4"
+              data-preview-field="groomDetails"
+            >
               {data.groomDetails}
             </p>
 
             <h2 className="text-[#15528A] eb-garamond font-medium text-center mt-4 text-4xl md:text-6xl lg:text-[100px] leading-tight">
-              <span className="text-[#15528A] eb-garamond font-medium text-center lg:mt-10 mt-0 text-4xl md:text-6xl lg:text-[100px] leading-tight">
+              <span
+                className="text-[#15528A] eb-garamond font-medium text-center lg:mt-10 mt-0 text-4xl md:text-6xl lg:text-[100px] leading-tight"
+                data-preview-field="brideName"
+              >
                 &{" "}
               </span>{" "}
               <br /> {data.brideName}
             </h2>
 
-            <p className="text-[#15528A] eb-garamond font-medium text-sm md:text-xl lg:text-3xl mt-4">
+            <p
+              className="text-[#15528A] eb-garamond font-medium text-sm md:text-xl lg:text-3xl mt-4"
+              data-preview-field="brideDetails"
+            >
               {data.brideDetails}
             </p>
 
-            <p className="text-[#15528A] eb-garamond font-medium text-sm md:text-xl lg:text-3xl mt-8">
+            <p
+              className="text-[#15528A] eb-garamond font-medium text-sm md:text-xl lg:text-3xl mt-8"
+              data-preview-field="eventIntro"
+            >
               {data.eventIntro}
             </p>
           </div>
 
-          <div className="flex justify-center mt-20 lg:mt-40 " id="events-section">
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-16 lg:gap-32 3xl:gap-50 px-15">
+          <div
+            className="flex justify-center mt-20 lg:mt-40 "
+            id="events-section"
+          >
+            {/* <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-16 lg:gap-32 3xl:gap-50 px-15">
               {(data.events || []).map((event, i) => (
                 <div key={i} className="flex flex-col items-center text-center">
                   {event.image && (
@@ -362,18 +392,145 @@ export default function Home({
                   </a>
                 </div>
               ))}
+            </div> */}
+
+            <div
+              className="flex justify-center flex-wrap lg:px-0 md:px-10 px-0 "
+              id="events-section"
+            >
+              <div
+                className={`grid gap-16 lg:gap-26 lg:px-18 3xl:px-0 pb-30 lg:pb-80 3xl:pb-90  ${
+                  data?.events?.length === 1
+                    ? "grid-cols-1 justify-items-center"
+                    : data?.events?.length === 2
+                      ? "grid-cols-2 justify-items-center"
+                      : "grid-cols-1 sm:grid-cols-3 "
+                }`}
+              >
+                {(data?.events || []).map((event, i) => {
+                  // Hide completely empty events
+                  const hasContent =
+                    event.image ||
+                    event.title_ceremony ||
+                    event.date ||
+                    event.time ||
+                    event.theme ||
+                    event.venue ||
+                    event.venue_address ||
+                    event.link;
+
+                  if (!hasContent) return null;
+
+                  return (
+                    <div
+                      key={i}
+                      className="flex flex-col items-center text-center "
+                    >
+                      {event.image && (
+                        <div className="mb-4 w-full rounded-3xl">
+                          <img
+                            src={event.image}
+                            alt={event.title_ceremony || `Event ${i + 1}`}
+                            className="h-full w-full object-cover"
+                            data-preview-field="image"
+                          />
+                        </div>
+                      )}
+
+                      {event.title_ceremony && (
+                        <h2
+                          className="text-[#15528A] eb-garamond font-medium text-3xl md:text-2xl lg:text-[42px] mt-4"
+                          data-preview-field="title_ceremony"
+                        >
+                          {event.title_ceremony}
+                        </h2>
+                      )}
+
+                      {(event.date || event.time) && (
+                        <p
+                          className="text-[#15528A] eb-garamond text-[14px] sm:text-base mt-2"
+                          data-preview-field="date"
+                        >
+                          {event.date && (
+                            <span className="text-[20px] md:text-[20px] block">
+                              {event.date}
+                            </span>
+                          )}
+                          {event.time && (
+                            <span className="text-[20px] md:text-[20px] block">
+                              {event.time}
+                            </span>
+                          )}
+                        </p>
+                      )}
+
+                      {event.theme && (
+                        <p
+                          className="text-[#15528A] eb-garamond text-[14px] sm:text-base"
+                          data-preview-field="theme"
+                        >
+                          <span className="text-[20px]">{event.theme}</span>
+                        </p>
+                      )}
+
+                      {(event.venue || event.venue_address) && (
+                        <p
+                          className="text-[#15528A] eb-garamond text-[14px] sm:text-base"
+                          data-preview-field="venue"
+                        >
+                          {event.venue && (
+                            <span className="text-[18px] block">
+                              {event.venue}
+                            </span>
+                          )}
+
+                          {event.venue_address &&
+                            event.venue_address
+                              .split("\n")
+                              .filter(Boolean)
+                              .map((line, li) => (
+                                <span key={li} className="block text-[18px]">
+                                  {line}
+                                </span>
+                              ))}
+                        </p>
+                      )}
+
+                      {event.link && (
+                        <a
+                          href={event.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#15528A] underline md:text-[16px] text-[14px] eb-garamond"
+                        >
+                          View Directions
+                        </a>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          <div className="relative flex flex-col items-center pt-30 lg:pt-80 3xl:pt-90 3xl:gap-60">
+          <div className="relative flex flex-col items-center  3xl:gap-60">
             {/* Center Text */}
-            <div className="absolute flex flex-col justify-center items-center text-center md:mb-0 top-28 md:top-31 lg:top-84 3xl:top-152" id="couple-section">
-              <p className="parisienne-regular text-3xl md:text-5xl lg:text-7xl lg:leading-22 text-[#0064BF] px-20 md:px-0">
+            <div
+              className="absolute flex flex-col justify-center items-center text-center md:mb-0 "
+              id="couple-section"
+            >
+              <p
+                className="parisienne-regular text-3xl md:text-5xl lg:text-7xl lg:leading-22 text-[#0064BF] px-20 md:px-0"
+                data-preview-field="thankyoutitle"
+              >
                 {data.thankyoutitle}
               </p>
 
               <h2 className="eb-garamond font-normal text-xs md:text-xl lg:text-3xl text-center text-[#6CB9FF] pt-2 md:pt-6 lg:leading-10 md:leading-7 leading-4 lg:w-155 md:w-100 w-45">
-                <span className="eb-garamond font-normal text-[#15528A]">
+                <span
+                  className="eb-garamond font-normal text-[#15528A]"
+                  data-preview-field="thankyoumessage"
+                >
                   {data.thankyoumessage}
                 </span>
               </h2>
@@ -390,16 +547,20 @@ export default function Home({
         </div>
       </div>
 
-      <CoupleMessage data={data} isOwner={isOwner} updateField={updateField} />
-      
+      {data?.showCoupleMessageSection !== false && (
+        <CoupleMessage
+          data={data}
+          isOwner={isOwner}
+          updateField={updateField}
+        />
+      )}
 
- <div
+      {/* <div
         // className="hidden md:block bg-cover bg-center bg-no-repeat"
-          className="hidden md:block w-screen min-w-full max-w-none bg-[length:100%_100%] bg-no-repeat bg-top"
+        className="hidden md:block w-screen min-w-full max-w-none bg-[length:100%_100%] bg-no-repeat bg-top"
         style={{ backgroundImage: `url(${coupleImage})` }}
       >
         <div className="flex justify-center md:h-195 lg:h-237.5 xl:h-272 2xl:h-325 3xl:h-[1600px] md:pt-48 lg:pt-72 3xl:pt-96">
-
           <img
             src={data?.Logo || assets.logo}
             alt="logo"
@@ -411,30 +572,54 @@ export default function Home({
       </div>
 
       <div className="md:hidden relative flex items-start justify-center">
-
         <img
           src={coupleImage}
           alt="background"
           className="w-full h-full object-contain"
         />
         <div className="absolute top-[25svh] left-0 right-0 flex justify-center">
-          <img src={data?.Logo || assets.logo} alt="logo" width={250} height={300} className=" top-50 w-20 h-24 md:top-41 md:w-31 md:h-35 lg:top-84 lg:w-46 lg:h-52 3xl:top-118" />
+          <img
+            src={data?.Logo || assets.logo}
+            alt="logo"
+            width={250}
+            height={300}
+            className=" top-50 w-20 h-24 md:top-41 md:w-31 md:h-35 lg:top-84 lg:w-46 lg:h-52 3xl:top-118"
+          />
         </div>
-      </div>
+      </div> */}
 
+      {data?.showInvitationMonogram !== false && (
+        <div className="w-full relative">
+          <picture className="block w-full">
+            <source media="(min-width: 768px)" srcSet={assets.bg_three} />
 
+            <img
+              src={assets.respo_three}
+              alt=""
+              className="block w-full h-auto"
+            />
+          </picture>
+          <div className="absolute top-[25svh] md:top-1/4 lg:top-[40svh]  left-0 right-0 flex justify-center">
+            {data?.Logo !== null && (
+              <img
+                src={data?.Logo || assets.logo}
+                alt="logo"
+                width={250}
+                height={300}
+                className="w-32 h-26 lg:w-40 lg:h-35"
+              />
+            )}
+          </div>
+        </div>
+      )}
 
-
-
-
-
-      
-
-      <MarriageCountdown
-        data={data}
-        isOwner={isOwner}
-        updateField={updateField}
-      />
+      {data?.showCountdownRsvpSection !== false && (
+        <MarriageCountdown
+          data={data}
+          isOwner={isOwner}
+          updateField={updateField}
+        />
+      )}
     </>
   );
 }

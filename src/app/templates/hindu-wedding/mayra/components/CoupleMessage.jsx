@@ -207,6 +207,7 @@ export default function CoupleMessage({ data }) {
                   </h2>
 
                   <a
+                    hidden={data?.showRsvpButton === false}
                     href={rsvpGoogleFormLink || "#"}
                     target="_blank"
                     rel="noreferrer"
@@ -227,6 +228,7 @@ export default function CoupleMessage({ data }) {
                   </h2>
 
                   <a
+                    hidden={data?.showRsvpButton === false}
                     href={whatsappHref}
                     target="_blank"
                     rel="noreferrer"

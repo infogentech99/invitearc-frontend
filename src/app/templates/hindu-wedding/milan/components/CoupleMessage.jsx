@@ -104,6 +104,7 @@ export default function CoupleMessage({ data }) {
       {rsvpMode === "form" ? (
         <div className="flex flex-col items-center text-center">
           <a
+            hidden={data?.showRsvpButton === false}
             href={rsvpGoogleFormLink || "#"}
             target="_blank"
             rel="noreferrer"
@@ -120,6 +121,7 @@ export default function CoupleMessage({ data }) {
       ) : (
         <div className="flex flex-col items-center text-center">
           <a
+            hidden={data?.showRsvpButton === false}
             href={whatsappHref}
             target="_blank"
             rel="noreferrer"

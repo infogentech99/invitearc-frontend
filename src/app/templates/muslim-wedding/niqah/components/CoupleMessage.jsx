@@ -194,6 +194,7 @@ const extractImageSrc = (image) => {
               </h2>
 
               <a
+                hidden={data?.showRsvpButton === false}
                 href={rsvpGoogleFormLink || "#"}
                 target="_blank"
                 rel="noreferrer"
@@ -214,6 +215,7 @@ const extractImageSrc = (image) => {
               </h2>
 
               <a
+                hidden={data?.showRsvpButton === false}
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
@@ -287,6 +289,7 @@ const extractImageSrc = (image) => {
       </h2>
 
       <a
+        hidden={data?.showRsvpButton === false}
         href={rsvpGoogleFormLink || "#"}
         target="_blank"
         rel="noreferrer"
@@ -321,6 +324,7 @@ const extractImageSrc = (image) => {
       </h2>
 
       <a
+        hidden={data?.showRsvpButton === false}
         href={whatsappHref}
         target="_blank"
         rel="noreferrer"

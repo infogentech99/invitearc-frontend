@@ -118,6 +118,23 @@ const templateFieldConfigs = {
   sohala: sohalaEditorFields,
 };
 
+const templatesWithRsvpButtons = new Set([
+   "hitched",
+   "biye",
+   "aura",
+   "mayra",
+   "milan",
+   "sohala",
+   "jodi",
+   "starlight",
+   "kalyanam",
+   "niqah",
+   "vows",
+   "bliss",
+   "faith",
+   "celeste",
+]);
+
 export function getAvailableTemplates() {
   return Object.keys(templateMap);
 }
@@ -127,7 +144,12 @@ export function getTemplateComponent(slug) {
 }
 
 export function getTemplateFieldConfig(slug) {
-  return templateFieldConfigs[slug] || null;
+  const fieldConfig = templateFieldConfigs[slug];
+  if (!fieldConfig) return null;
+
+  return templatesWithRsvpButtons.has(slug)
+    ? { ...fieldConfig, rsvpButtonShowHideToggle: true }
+    : fieldConfig;
 }
 
 export const templateComponents = templateMap;

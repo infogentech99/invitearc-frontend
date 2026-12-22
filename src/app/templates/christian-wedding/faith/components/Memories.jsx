@@ -203,6 +203,7 @@ export default function Memories({ data }) {
             <div className="mt-8 flex flex-wrap justify-center gap-5">
               {rsvpMode === "form" ? (
                 <a
+                  hidden={data?.showRsvpButton === false}
                   href={rsvpGoogleFormLink || "#"}
                   target="_blank"
                   rel="noreferrer"
@@ -212,6 +213,7 @@ export default function Memories({ data }) {
                 </a>
               ) : (
                 <a
+                  hidden={data?.showRsvpButton === false}
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"

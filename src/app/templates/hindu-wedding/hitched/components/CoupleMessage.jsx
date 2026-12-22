@@ -79,7 +79,7 @@ export default function CoupleMessage({ data }) {
         style={{
           backgroundImage: `url(${assets.couple_bg})`,
         }}
-      >
+      > 
       
         <div className="min-h-screen h-auto pt-2 pb-12 flex flex-col items-center">
           <h1

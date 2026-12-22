@@ -43,20 +43,21 @@ export default function MarriageCountdown({ data }) {
       <div
         className="bg-cover bg-no-repeat"
         style={{
-          backgroundImage: `url(${assets.bg_four})`,
+          backgroundImage: `url(${assets.bg_two})`,
         }}
       >
-        <div className="flex flex-col h-50 md:h-89 lg:h-165 3xl:h-210 md:gap-3 lg::gap-8 3xl:gap-8" id="countdown-section">
-          <h2 className="parisienne-regular text-2xl md:text-4xl lg:text-[60px] text-center text-[#15528A] pt-4 md:pt-11 lg:pt-42 3xl:pt-55">
+        <div className="flex flex-col h-60 md:h-89 lg:h-165 3xl:h-210 md:gap-3 lg::gap-8 3xl:gap-8" id="countdown-section">
+          <h2 className="parisienne-regular text-2xl md:text-4xl lg:text-[60px] text-center text-[#15528A] pt-10 md:pt-11 lg:pt-42 3xl:pt-55">
             {title}
           </h2>
           <p className="eb-garamond font-medium text-xs md:text-xl lg:text-[32px] text-[#15528A] mt-4 text-center px-6 md:px-25 lg:px-65 3xl:px-120">
             {description}
           </p>
+          {data?.showMarriageCountdownTimer !== false && ( 
           <h2 className="eb-garamond font-normal text-xl md:text-4xl lg:text-[52px] text-center text-[#15528A]">
             {timeLeft.days}D {timeLeft.hours}H {timeLeft.minutes}M
           </h2>
-
+)}
           <div className="flex flex-col-1 gap-4 justify-center items-center mt-2 md:mt-0">
             <a href="https://www.instagram.com/theinvitearc/" target="_blank">
               <img

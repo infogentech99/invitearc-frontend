@@ -96,28 +96,28 @@ export default function MarriageCountdown({ data }) {
         }}
       >
         <div className="pt-20">
-        <p
-          className="lg:text-[60px] text-4xl text-center text-[#FFF5B9]  mb-8 font-parisienne "
-          data-preview-field="title"
-        >
-          {title}
-        </p>
-
-        <p
-          className="lg:text-[22px] text-[20px] text-[#FFF5B9] text-center lg:px-100 md:px-25 px-10 font-garamond"
-          data-preview-field="description"
-        >
-          {description}
-        </p>
-        {data?.showMarriageCountdownTimer !== false && (
-          <h2
-            className="lg:text-[50px] text-4xl text-center text-[#FFF5B9] font-garamond mt-8"
-            data-preview-field="timer"
+          <p
+            className="lg:text-[60px] text-4xl text-center text-[#FFF5B9]  mb-8 font-parisienne "
+            data-preview-field="title"
           >
-            {timeLeft.days}D {timeLeft.hours}H {timeLeft.minutes}M
-          </h2>
-        )}
-</div>
+            {title}
+          </p>
+
+          <p
+            className="lg:text-[22px] text-[20px] text-[#FFF5B9] text-center lg:px-100 md:px-25 px-10 font-garamond"
+            data-preview-field="description"
+          >
+            {description}
+          </p>
+          {data?.showMarriageCountdownTimer !== false && (
+            <h2
+              className="lg:text-[50px] text-4xl text-center text-[#FFF5B9] font-garamond mt-8"
+              data-preview-field="timer"
+            >
+              {timeLeft.days}D {timeLeft.hours}H {timeLeft.minutes}M
+            </h2>
+          )}
+        </div>
         <div
           className="flex flex-col justify-center items-center 3xl:mt-0 lg:ml-140 ml-34 md:ml-50 lg:mt-40 md:mt-30 mt-40 md:-mb-25"
           id="rsvp-section"
@@ -130,7 +130,7 @@ export default function MarriageCountdown({ data }) {
               >
                 {rsvpSectionHeading}
               </h3>
-              {data?.showRsvpButton !== false && (
+              {/* {data?.showRsvpButton !== false && (
                 <a
                   href={rsvpGoogleFormLink || "#"}
                   target="_blank"
@@ -145,6 +145,21 @@ export default function MarriageCountdown({ data }) {
                     {rsvpButtonText}
                   </button>
                 </a>
+              )} */}
+              {data?.showRsvpButton !== false && (
+                <a
+                  href={rsvpGoogleFormLink || "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 relative z-50"
+                >
+                  <span
+                    className="inline-block rounded-xl bg-[#FFF5B9] md:px-8 py-1 px-4 text-[16px] md:text-[20px] font-bold text-[#861E1D] font-Cormorant-upright cursor-pointer"
+                    data-preview-field="rsvpButtonText"
+                  >
+                    {rsvpButtonText}
+                  </span>
+                </a>
               )}
             </div>
           ) : (
@@ -157,7 +172,7 @@ export default function MarriageCountdown({ data }) {
                   {rsvpSectionHeading}
                 </h3>
 
-                {data?.showRsvpButton !== false && (
+                {/* {data?.showRsvpButton !== false && (
                   <a
                     href={whatsappHref}
                     target="_blank"
@@ -176,6 +191,28 @@ export default function MarriageCountdown({ data }) {
                     >
                       {rsvpButtonText}
                     </button>
+                  </a>
+                )} */}
+
+                {data?.showRsvpButton !== false && (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 flex items-center justify-center gap-2 cursor-pointer relative z-50"
+                  >
+                    <img
+                      src={assets.whatsapp}
+                      alt="WhatsApp"
+                      className="lg:h-10 lg:w-10 h-6 w-6"
+                    />
+
+                    <span
+                      className="rounded-full md:px-4 py-2 px-1 text-[20px] md:text-[30px] font-semibold text-[#FFF5B9] cursor-pointer font-Cormorant-upright"
+                      data-preview-field="rsvpButtonText"
+                    >
+                      {rsvpButtonText}
+                    </span>
                   </a>
                 )}
               </div>

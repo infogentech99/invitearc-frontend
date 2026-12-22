@@ -11,7 +11,7 @@ import { LuEye } from "react-icons/lu";
 export const hitchedEditorFields = {
   tabs: [
     {
-      id: "details",
+      id: "details", 
       label: "Details",
       icon: SlNote,
     },
